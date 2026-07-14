@@ -1,21 +1,21 @@
 ---
-titulo: "Renda e Desempenho no ENEM: O Que os Dados de Minas Gerais Revelam"
-subtitulo: "Análise de 116 mil inscrições no ENEM 2019 mostra como a diferença de renda entre alunos de escolas públicas e privadas se reflete nas notas."
+titulo: "Renda e desempenho no ENEM em Minas Gerais"
+subtitulo: "116 mil inscrições no ENEM 2019, e a diferença de renda entre escola pública e privada aparecendo direto nas notas."
 data: "2020"
 tags: ["Educação", "Data Science", "Python"]
 imagemCapa: "./enem-assets/boxplot.png"
 descricao: "Mineração de dados do ENEM 2019 em MG revela que alunos de renda mais alta têm desempenho até 25% superior. Análise com 116 mil participantes."
 ---
 
-## O Contexto
+## O contexto
 
-O ENEM se tornou muito mais que uma prova. Desde 2009, quando virou a porta de entrada para universidades federais via SiSU, ele passou a influenciar como professores ensinam e como alunos estudam. Com mais de 5 milhões de inscrições por ano, os dados do exame viraram uma fonte rica para entender educação no Brasil.
+Desde 2009, quando virou a porta de entrada para universidades federais pelo SiSU, o ENEM passou a pautar como professores ensinam e como alunos estudam. São mais de 5 milhões de inscrições por ano, o que deixou os dados do exame numa fonte rica pra entender educação no Brasil.
 
-Esta análise pegou todos os dados de Minas Gerais em 2019: 116 mil alunos que completaram a prova, espalhados pelas 853 cidades do estado. A pergunta era simples: renda familiar faz diferença no desempenho?
+Peguei todos os dados de Minas Gerais em 2019, 116 mil alunos que completaram a prova nas 853 cidades do estado, pra responder uma pergunta simples. Renda familiar faz diferença no desempenho?
 
-## Perfil dos Participantes
+## Perfil dos participantes
 
-Antes de olhar as notas, vale entender quem fez a prova. A diferença entre rede pública e privada já começa no perfil socioeconômico.
+A diferença entre rede pública e privada começa antes das notas, no perfil de quem fez a prova.
 
 | Característica | Rede Pública (86%) | Rede Privada (14%) |
 |----------------|-------------------|-------------------|
@@ -24,11 +24,11 @@ Antes de olhar as notas, vale entender quem fez a prova. A diferença entre rede
 | **Raça/cor mais comum** | Pardos (45,5%) | Brancos (68%) |
 | **Classe social predominante** | E - até 2 mil (63%) | C - 4 a 10 mil (37%) |
 
-A diferença de renda é marcante. Enquanto a classe mais comum na rede pública é E (até 2 mil reais), na privada é C (4-10 mil reais).
+A classe mais comum na rede pública é E, até 2 mil reais. Na privada é C, de 4 a 10 mil.
 
-## Desempenho por Rede de Ensino
+## Desempenho por rede de ensino
 
-Os números são diretos: alunos de escolas privadas tiveram notas maiores em todas as disciplinas.
+Alunos de escola privada tiraram notas maiores em todas as disciplinas.
 
 | Disciplina | Rede Pública | Rede Privada | Diferença |
 |-----------|--------------|--------------|-----------|
@@ -39,11 +39,11 @@ Os números são diretos: alunos de escolas privadas tiveram notas maiores em to
 | **Linguagens** | 520 | 581 | -12% |
 | **Média Total** | 522 | 640 | -22,7% |
 
-Redação e matemática são justamente as áreas onde cursinhos e escolas particulares mais investem em técnicas e treino específico para o ENEM.
+Redação e matemática são justamente onde cursinho e escola particular mais investem em treino específico pro ENEM.
 
-## A Escada da Renda
+## A escada da renda
 
-Quando você separa os alunos por classe social, independente da rede de ensino, a progressão é clara:
+Separando os alunos por classe social, independente da rede de ensino, a progressão fica clara.
 
 | Classe Social | Renda Familiar | Desempenho em relação à Classe E |
 |---------------|----------------|----------------------------------|
@@ -53,33 +53,33 @@ Quando você separa os alunos por classe social, independente da rede de ensino,
 | **B** | 10 a 20 mil | +22% |
 | **A** | Mais de 20 mil | +25% |
 
-Não é uma linha reta perfeita, mas a tendência é evidente. Quanto maior a renda familiar, melhor o desempenho médio.
+Não é uma linha reta perfeita, mas a tendência é evidente. Quanto maior a renda familiar, melhor a nota média.
 
-### Como Ler o Boxplot
+### Como ler o boxplot
 
-O gráfico abaixo mostra a distribuição de notas por classe social. Cada "caixa" representa uma faixa de renda:
+O gráfico abaixo mostra a distribuição de notas por classe social, uma caixa por faixa de renda.
 
-- **Caixa (retângulo colorido):** Onde está 50% dos alunos (o "miolo" da turma)
-- **Linha no meio da caixa:** Mediana (metade tirou mais, metade tirou menos)
-- **Linhas finas (bigodes):** Onde está quase todo mundo (95%)
-- **Pontinhos isolados:** Valores extremos (muito alto ou muito baixo)
+- Caixa (retângulo colorido), onde está 50% dos alunos, o miolo da turma
+- Linha no meio da caixa, a mediana, metade tirou mais e metade tirou menos
+- Linhas finas (bigodes), onde está quase todo mundo, 95%
+- Pontinhos isolados, valores extremos
 
-**Quanto mais alto o boxplot, melhores as notas daquela classe.**
+Quanto mais alto o boxplot, melhores as notas daquela classe.
 
 ![Distribuição de notas por classe social](./enem-assets/boxplot.png)
 
-## O Que Está Por Trás dos Números
+## O que está por trás dos números
 
-A diferença não vem só da qualidade da escola. Vem do pacote completo: acesso a material didático, internet boa, espaço para estudar em casa, não precisar trabalhar durante o ensino médio, cursinho preparatório, aulas particulares.
+A diferença não vem só da qualidade da escola, vem do pacote completo. Material didático, internet boa, espaço pra estudar em casa, não precisar trabalhar durante o ensino médio, cursinho, aula particular.
 
-Alunos de renda alta têm mais recursos para investir em preparação específica para o ENEM. E como o exame virou tão importante, esse investimento faz diferença direta no acesso ao ensino superior público.
+Quem tem renda alta consegue investir mais em preparação. E como o exame virou tão importante, esse investimento vira acesso ao ensino superior público.
 
-## O Paradoxo do Mérito
+## O paradoxo do mérito
 
-O ENEM nasceu como forma de democratizar o acesso às universidades federais. A ideia era boa: uma prova única, igual para todos, onde só o conhecimento importa.
+O ENEM nasceu pra democratizar o acesso às universidades federais. A ideia era boa, uma prova única, igual pra todos, onde só o conhecimento importa.
 
-O problema é que "igual para todos" só funciona se todos largam do mesmo lugar. Quando a renda familiar determina quanto você consegue se preparar, o resultado "meritocrático" acaba reproduzindo desigualdade.
+O problema é que "igual para todos" só funciona se todo mundo larga do mesmo lugar. Quando a renda familiar determina quanto você consegue se preparar, o resultado "meritocrático" acaba reproduzindo desigualdade.
 
-Iniciativas como cotas e cursinhos populares tentam compensar essa diferença. Mas os dados mostram que ainda há um longo caminho. A vantagem de quem tem mais recursos permanece significativa em todas as disciplinas.
+Cotas e cursinhos populares tentam compensar. Mas a vantagem de quem tem mais recursos continua aparecendo em todas as disciplinas.
 
 Se você curte esse tipo de mergulho em dados públicos, tem outra pesquisa minha sobre [a distribuição do Minha Casa, Minha Vida pelo Brasil](/pesquisas/distribuicao-mcmv).

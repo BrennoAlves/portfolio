@@ -1,6 +1,6 @@
 ---
-titulo: "cc, um Daemon em Go para Vigiar os Meus Próprios Projetos"
-subtitulo: "Toda vez que um serviço meu caía eu descobria pelo usuário, não pelo servidor. Construí um daemon único que monitora tudo e me avisa no Telegram, e aproveitei para aprender Go do zero."
+titulo: "cc, um daemon em Go pra vigiar os meus próprios projetos"
+subtitulo: "Toda vez que um serviço meu caía eu descobria pelo usuário, não pelo servidor. Construí um daemon único que monitora tudo e me avisa no Telegram, e aproveitei pra aprender Go do zero."
 data: "2026"
 tags: ["Go", "Backend", "DevOps", "Telegram"]
 descricao: "Daemon em Go que monitora serviços, disco, memória e CPU de um servidor Linux e centraliza notificações no Telegram. Também serviu de primeiro contato com a linguagem."
@@ -9,19 +9,19 @@ repo: "https://github.com/BrennoAlves/cc"
 
 ## O problema que eu já tinha visto de tantos jeitos
 
-Eu tenho vários projetos pequenos rodando em VMs. Scraper, API interna, script agendado, esse tipo de coisa. E toda vez que um desses caía, o padrão de descoberta era sempre o mesmo, vergonhoso. Alguém reclamava, ou eu mesmo esbarrava no erro tentando usar a coisa, e só aí ia olhar o log.
+Eu tenho vários projetos pequenos rodando em VMs. Scraper, API interna, script agendado, esse tipo de coisa. E toda vez que um deles caía, o padrão de descoberta era o mesmo, vergonhoso. Alguém reclamava, ou eu mesmo esbarrava no erro tentando usar a coisa, e só aí ia olhar o log.
 
-A solução óbvia seria colocar um healthcheck em cada projeto. Só que cada projeto é uma linguagem diferente, um jeito diferente de rodar, às vezes nem daemon é, é só um script de cron. Reimplementar "me avisa se algo der errado" dentro de cada um significava copiar a mesma lógica de threshold, retry e envio de mensagem várias vezes, em várias linguagens. Isso é o tipo de duplicação que eu evito por reflexo.
+A solução óbvia seria um healthcheck em cada projeto. Só que cada projeto é uma linguagem diferente, um jeito diferente de rodar, às vezes nem daemon é, é só um script de cron. Reimplementar "me avisa se algo der errado" dentro de cada um significava copiar a mesma lógica de threshold, retry e envio de mensagem em várias linguagens. É o tipo de duplicação que eu evito por reflexo.
 
-Então decidi inverter. Em vez de cada projeto saber se avisar, construí uma peça central que sabe monitorar e notificar, e os projetos só precisam saber que ela existe. Nasceu o cc, um daemon que roda uma vez por servidor e vira o único caminho para qualquer coisa virar mensagem no meu Telegram.
+Então inverti. Em vez de cada projeto saber se avisar, construí uma peça central que sabe monitorar e notificar, e os projetos só precisam saber que ela existe. Nasceu o cc, um daemon que roda uma vez por servidor e vira o único caminho pra qualquer coisa virar mensagem no meu Telegram.
 
-Fun fact sobre o nome, já que ninguém pergunta mas eu conto assim mesmo. C.C. é a parceira do protagonista em Code Geass, meu anime favorito, e ela passa a série inteira observando tudo calada nos bastidores enquanto o Lelouch surta. Achei apropriado para uma coisa que fica seis meses sem falar nada e só aparece para dizer que o disco encheu.
+Fun fact sobre o nome, já que ninguém pergunta mas eu conto assim mesmo. C.C. é a parceira do protagonista em Code Geass, meu anime favorito, e ela passa a série inteira observando tudo calada nos bastidores enquanto o Lelouch surta. Achei apropriado pra uma coisa que fica seis meses sem falar nada e só aparece pra dizer que o disco encheu.
 
-Escolhi Go para escrever ele. Eu nunca tinha tocado na linguagem antes disso, e um daemon de infraestrutura pareceu boa desculpa para experimentar. Binário estático, sem runtime para instalar no servidor, concorrência que é parte da linguagem e não uma biblioteca por cima. Também ajudou o fato de eu já não aguentar mais ver "ModuleNotFoundError" às oito da manhã.
+Escolhi Go, que eu nunca tinha tocado antes, e um daemon de infraestrutura pareceu boa desculpa pra experimentar. Binário estático, sem runtime pra instalar no servidor, concorrência que é parte da linguagem e não uma biblioteca por cima. Também ajudou eu já não aguentar mais ver "ModuleNotFoundError" às oito da manhã.
 
 ## Como ele se encaixa no que já existe
 
-A ideia central é simples. O cc fica no meio do caminho entre "algo aconteceu" e "eu fiquei sabendo". De um lado, os próprios serviços do servidor batem numa API HTTP local pedindo para avisar alguma coisa. Do outro, o próprio cc fica de olho no disco, na memória, na CPU e nos healthchecks HTTP dos serviços monitorados, sem precisar que ninguém peça. Tudo isso converge para o mesmo lugar, que decide para qual canal do Telegram a mensagem vai.
+A ideia é simples. O cc fica no meio do caminho entre "algo aconteceu" e "eu fiquei sabendo". De um lado, os serviços do servidor batem numa API HTTP local pedindo pra avisar alguma coisa. Do outro, o próprio cc fica de olho no disco, na memória, na CPU e nos healthchecks HTTP dos serviços monitorados, sem ninguém pedir. Tudo converge pro mesmo lugar, que decide pra qual canal do Telegram a mensagem vai.
 
 <div class="diagrama">
 <svg viewBox="0 0 760 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama mostrando aplicações e checagens internas enviando notificações para o daemon cc, que roteia tudo para canais do Telegram">
@@ -69,11 +69,11 @@ A ideia central é simples. O cc fica no meio do caminho entre "algo aconteceu" 
 </svg>
 </div>
 
-*Qualquer aplicação no servidor pode falar com o cc via HTTP, sem precisar saber Go nem entender o config dele. Os checks internos usam o mesmo caminho de saída, então o roteamento por canal vale igual para os dois lados.*
+*Qualquer aplicação no servidor pode falar com o cc via HTTP, sem precisar saber Go nem entender o config dele. Os checks internos usam o mesmo caminho de saída, então o roteamento por canal vale igual pros dois lados.*
 
 ## O que ele monitora sozinho
 
-Boa parte do valor do cc está no que ele faz sem ninguém pedir. Ele lê disco, memória e CPU do servidor em intervalo configurável, e avisa em dois estágios. Um aviso mais cedo, para dar tempo de agir, e um crítico, para quando já é tarde.
+Boa parte do valor do cc está no que ele faz sem ninguém pedir. Ele lê disco, memória e CPU do servidor em intervalo configurável, e avisa em dois estágios. Um aviso mais cedo, pra dar tempo de agir, e um crítico, pra quando já é tarde.
 
 | Recurso | Aviso | Crítico |
 |---|---|---|
@@ -81,13 +81,13 @@ Boa parte do valor do cc está no que ele faz sem ninguém pedir. Ele lê disco,
 | Memória | 70% | 90% |
 | CPU | 85% (configurável) | 90% |
 
-Ele também faz healthcheck HTTP dos serviços que eu cadastro no config, com um número mínimo de falhas seguidas antes de alertar, para não me acordar por causa de um blip de rede de dois segundos. E como boa parte do que eu rodo mora no GCP free tier, ele também acompanha o egress de rede da VM e avisa antes de eu estourar o limite gratuito sem querer.
+Ele também faz healthcheck HTTP dos serviços que eu cadastro no config, com um mínimo de falhas seguidas antes de alertar, pra não me acordar por causa de um blip de rede de dois segundos. E como boa parte do que eu rodo mora no GCP free tier, ele acompanha o egress de rede da VM e avisa antes de eu estourar o limite gratuito sem querer.
 
-Por fim, tem os backups. Meus bancos são SQLite, e o cc sobe uma cópia para o Cloud Storage no horário configurado, com retenção por dias. Nada sofisticado, mas é exatamente o tipo de tarefa chata que eu queria parar de lembrar manualmente.
+Por fim, os backups. Meus bancos são SQLite, e o cc sobe uma cópia pro Cloud Storage no horário configurado, com retenção por dias. Nada sofisticado, mas é exatamente o tipo de tarefa chata que eu queria parar de lembrar manualmente.
 
 ## Silêncio programado
 
-Um problema que apareceu rápido foi o de madrugada. Alerta de rotina às três da manhã não ajuda ninguém, só me acorda para uma informação que podia perfeitamente esperar até eu abrir o olho. Mas eu não queria simplesmente desligar notificações à noite, porque aí um serviço realmente fora do ar também ficaria em silêncio.
+Um problema apareceu rápido, o de madrugada. Alerta de rotina às três da manhã não ajuda ninguém, só me acorda pra uma informação que podia esperar até eu abrir o olho. Mas desligar notificação à noite também não servia, porque aí um serviço realmente fora do ar ficaria em silêncio junto.
 
 A solução foi separar rotina de crítico. Notificação de rotina, tipo "backup concluído" ou "disco em 70%", entra numa janela de silêncio configurável e fica represada em disco. Quando a janela termina, tudo que se acumulou vira um único digest. Alerta crítico, tipo "recurso em 90%" ou "serviço fora do ar", ignora a janela e chega na hora, sempre.
 
@@ -137,14 +137,14 @@ A solução foi separar rotina de crítico. Notificação de rotina, tipo "backu
 
 ## O que aprendi tentando Go pela primeira vez
 
-Passei a maior parte da minha vida de código em Python, então a mudança de chave mental foi grande. Coisas que eu resolvia com um dicionário solto ou um dataclass agora precisavam de struct e de tipo explícito em todo canto, o que no começo pareceu burocracia e depois de duas semanas virou rede de segurança. Boa parte dos meus bugs iniciais foram pegos pelo compilador antes de eu nem rodar o programa.
+Passei a maior parte da minha vida de código em Python, então a virada de chave foi grande. Coisa que eu resolvia com um dicionário solto ou um dataclass agora precisava de struct e tipo explícito em todo canto, o que no começo pareceu burocracia e depois de duas semanas virou rede de segurança. Boa parte dos meus bugs iniciais o compilador pegou antes de eu nem rodar o programa.
 
-O que mais me marcou foi goroutine e channel. Rodar o healthcheck de vários serviços em paralelo, sem travar o resto do daemon enquanto isso, é algo que em Python eu resolveria com asyncio e uma certa dose de fé. Em Go é praticamente parte da sintaxe, o que é ótimo até você esquecer de proteger o arquivo de estado com um mutex e passar uma tarde inteira decifrando por que duas goroutines estavam brigando pelo mesmo `state.json` como duas pessoas tentando passar por uma porta ao mesmo tempo.
+O que mais me marcou foi goroutine e channel. Rodar healthcheck de vários serviços em paralelo, sem travar o resto do daemon, em Python eu resolveria com asyncio e uma certa dose de fé. Em Go é praticamente parte da sintaxe, o que é ótimo até você esquecer de proteger o arquivo de estado com um mutex e passar uma tarde decifrando por que duas goroutines estavam brigando pelo mesmo `state.json` como duas pessoas tentando passar por uma porta ao mesmo tempo.
 
-E teve o deploy, que foi a parte que mais me converteu. `GOOS=linux GOARCH=amd64 go build` no meu Mac, `scp` o binário para o servidor, e pronto, sem interpretador para instalar, sem ambiente virtual, sem versão de linguagem para bater com a do servidor. Depois de anos resolvendo "funciona na minha máquina" em Python, ver um binário só rodar no Linux sem drama quase me deu vontade de reescrever tudo que eu já fiz em Go. Quase.
+E teve o deploy, a parte que mais me converteu. `GOOS=linux GOARCH=amd64 go build` no meu Mac, `scp` o binário pro servidor, e pronto. Sem interpretador pra instalar, sem ambiente virtual, sem versão de linguagem pra bater com a do servidor. Depois de anos resolvendo "funciona na minha máquina" em Python, ver um binário só rodar no Linux sem drama quase me deu vontade de reescrever tudo que eu já fiz em Go. Quase.
 
 ## O que ficou de fora, por enquanto
 
-O cc só sabe entregar por Telegram. Dá para adicionar outros tipos de canal, o código já separa "canal" de "forma de entrega" para isso, mas até agora um canal só resolveu meu problema real, então não fui construir opção de Discord ou email que eu nunca ia configurar. Também não tem nada de alta disponibilidade. É um daemon por servidor, e se o servidor inteiro cair, o vigia cai junto e ninguém avisa ninguém, o que é uma piada de segurança que eu escolho não pensar demais.
+O cc só sabe entregar por Telegram. Dá pra adicionar outros canais, o código já separa "canal" de "forma de entrega", mas até agora um só resolveu meu problema real, então não fui construir Discord ou email que eu nunca ia configurar. Também não tem nada de alta disponibilidade. É um daemon por servidor, e se o servidor inteiro cair, o vigia cai junto e ninguém avisa ninguém, uma piada de segurança que eu escolho não pensar demais.
 
 Hoje o cc está aí, ligado, quieto, mandando mensagem só quando precisa, exatamente como a C.C. faria. Só que sem pizza e sem poder de Geass, só um binário de Go e um token de Telegram.

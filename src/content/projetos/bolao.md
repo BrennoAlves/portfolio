@@ -1,6 +1,6 @@
 ---
-titulo: "bolão, meu Apostador Automático de Copa que só Chegou em Terceiro Lugar"
-subtitulo: "Botei Poisson, Dixon-Coles, Elo e simulação de Monte Carlo para apostar contra amigos numa Copa do Mundo. Ciência de ponta, resultado modesto, mas revivi um monte de estatística que eu não tocava desde a faculdade de Economia."
+titulo: "bolão, meu apostador automático de Copa que só chegou em terceiro"
+subtitulo: "Botei Poisson, Dixon-Coles, Elo e simulação de Monte Carlo pra apostar contra amigos numa Copa do Mundo. Resultado modesto, mas revivi um monte de estatística que eu não tocava desde a faculdade de Economia."
 data: "2026"
 tags: ["Estatística", "Microeconomia", "Modelagem Preditiva", "Automação"]
 descricao: "Apostador automatizado que usa Poisson, Dixon-Coles e simulação de Monte Carlo para prever placares de Copa do Mundo e apostar num bolão entre amigos. Terminou em terceiro lugar."
@@ -9,19 +9,19 @@ repo: "https://github.com/BrennoAlves/bolao-copa-2026"
 
 ## Uma desculpa para voltar para a estatística
 
-Fui para Economia por causa da estatística, não o contrário. E como o dia a dia de sócio de empresa é bem mais gestão de projeto do que regressão, faz um tempo que eu não abria um livro de modelagem de verdade. Aí chegou mais uma Copa do Mundo e, com ela, o bolão de sempre entre amigos. Em vez de chutar placar no grupo do WhatsApp que nem todo mundo, decidi que aquele era o pretexto perfeito para desenferrujar.
+Fui para Economia por causa da estatística, não o contrário. E como o dia a dia de sócio de empresa é bem mais gestão de projeto do que regressão, faz um tempo que eu não abria um livro de modelagem de verdade. Aí chegou mais uma Copa e, com ela, o bolão de sempre entre amigos. Em vez de chutar placar no grupo do WhatsApp que nem todo mundo, virou o pretexto perfeito pra desenferrujar.
 
-O objetivo nunca foi ganhar. Bom, era, mas o objetivo real era ter uma desculpa socialmente aceitável para passar um mês mexendo com Poisson, Elo e simulação estocástica de novo. Fiz um programinha que lê as odds do mercado, estima o placar mais provável de cada jogo e registra o palpite sozinho, refinando conforme novas odds chegam perto do apito inicial.
+O objetivo nunca foi ganhar. Bom, era, mas o objetivo real era ter uma desculpa socialmente aceitável pra passar um mês mexendo com Poisson, Elo e simulação estocástica. Fiz um programinha que lê as odds do mercado, estima o placar mais provável de cada jogo e registra o palpite sozinho, refinando conforme novas odds chegam perto do apito inicial.
 
-Spoiler do final para quem não gosta de suspense, terminei em terceiro lugar. Não ganhei nada. Mas o caminho até lá teve mais estatística interessante do que qualquer coisa que eu fiz no trabalho naquele mês, então valeu o artigo mesmo sem o troféu.
+Spoiler pra quem não gosta de suspense, terminei em terceiro. Não ganhei nada. Mas o caminho até lá teve mais estatística interessante do que qualquer coisa que eu fiz no trabalho naquele mês, então valeu o artigo mesmo sem o troféu.
 
 ## De onde vêm os números
 
-A parte que eu mais gosto desse projeto nem é o modelo de placar, é de onde ele tira a informação. Em vez de eu tentar adivinhar a força de cada seleção, uso as odds de casas de apostas como fonte de probabilidade. A lógica por trás disso é bem microeconomia, uma casa de apostas é essencialmente um mercado, e o preço que ela oferece reflete o consenso agregado de milhares de apostadores, ajustado a cada nova informação sobre lesão, escalação, clima. É a mesma ideia por trás da hipótese de mercados eficientes, só que aplicada a quem vai ganhar de quem em vez de qual ação vai subir.
+A parte que eu mais gosto nem é o modelo de placar, é de onde ele tira a informação. Em vez de tentar adivinhar a força de cada seleção, uso as odds de casas de apostas como fonte de probabilidade. A lógica é bem microeconomia, uma casa de apostas é um mercado, e o preço que ela oferece reflete o consenso de milhares de apostadores, ajustado a cada notícia de lesão, escalação, clima. É a hipótese de mercados eficientes aplicada a quem vai ganhar de quem em vez de qual ação vai subir.
 
-Só que a odd bruta não é a probabilidade real. Toda casa embute uma margem, se você somar as probabilidades implícitas dos três resultados possíveis de um jogo, o total passa de 100%. Essa sobra é o lucro garantido da casa, e precisa ser removida antes de usar o número para qualquer coisa séria.
+Só que a odd bruta não é a probabilidade real. Toda casa embute uma margem, se você somar as probabilidades implícitas dos três resultados possíveis de um jogo, o total passa de 100%. Essa sobra é o lucro garantido da casa, e precisa sair antes de usar o número pra qualquer coisa séria.
 
-O jeito ingênuo de remover a margem é dividir cada probabilidade implícita pela soma total, proporcionalmente. O problema é que o mercado de apostas tem um viés bem documentado, o favorito costuma estar levemente subprecificado e o azarão levemente sobreprecificado, um fenômeno chamado de favorite longshot bias na literatura de finanças comportamentais. A remoção proporcional ignora esse viés e distorce mais o favorito do que o azarão. Uso um método diferente, o power method, que acha um único expoente que, aplicado às probabilidades implícitas de todas as casas, faz a soma bater exatamente em um. Ele corrige o viés de forma mais uniforme entre favorito e azarão do que a divisão proporcional.
+O jeito ingênuo de remover a margem é dividir cada probabilidade implícita pela soma total, proporcionalmente. O problema é que o mercado de apostas tem um viés bem documentado, o favorito costuma estar levemente subprecificado e o azarão levemente sobreprecificado, o favorite longshot bias da literatura de finanças comportamentais. A remoção proporcional ignora isso e distorce mais o favorito do que o azarão. Uso o power method, que acha um único expoente que, aplicado às probabilidades implícitas, faz a soma bater exatamente em um, corrigindo o viés de forma mais uniforme entre os dois lados.
 
 <div class="diagrama">
 <svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama do pipeline de predição, das odds do mercado até a aposta escolhida">
@@ -60,17 +60,17 @@ O jeito ingênuo de remover a margem é dividir cada probabilidade implícita pe
 
 ## Um Poisson que precisa de ajuda
 
-O modelo de placar em si é simples de explicar e é ali que a estatística de graduação volta com tudo. Gols de cada time seguem uma distribuição de Poisson, com uma média esperada (λ) que vem justamente da probabilidade de vitória e do volume de gols que o mercado precificou. Assumindo que o número de gols de cada time é independente do outro, dá para montar uma matriz inteira de placares possíveis e suas probabilidades.
+O modelo de placar é simples de explicar e é ali que a estatística de graduação volta com tudo. Gols de cada time seguem uma distribuição de Poisson, com uma média esperada (λ) que vem da probabilidade de vitória e do volume de gols que o mercado precificou. Assumindo que o número de gols de um time é independente do outro, dá pra montar uma matriz inteira de placares possíveis e suas probabilidades.
 
-O problema é que futebol de verdade não é totalmente independente assim. Times que sabem que vão empatar tendem a jogar mais defensivamente, o que infla artificialmente a chance de 0x0 e 1x1 em relação ao que o Poisson puro preveria. Essa é uma correção conhecida na literatura de modelagem esportiva, a correção de Dixon-Coles, que ajusta essas quatro células de placar baixo com um único parâmetro extra, já estudada e testada desde os anos 90.
+O problema é que futebol de verdade não é tão independente assim. Time que sabe que vai empatar joga mais defensivamente, o que infla a chance de 0x0 e 1x1 em relação ao Poisson puro. Pra isso existe a correção de Dixon-Coles, estudada e testada desde os anos 90, que ajusta essas quatro células de placar baixo com um único parâmetro extra.
 
 ## Um parênteses sobre quem escreveu o código
 
-Preciso deixar uma coisa clara antes de continuar. A estatística e a microeconomia deste texto eu entendo de verdade, é bagagem de faculdade que eu só estava com saudade de usar. Mas o código que virou esse projeto eu não sentei e digitei linha por linha. Virei um vibe coder preguiçoso faz tempo, descrevo o que preciso, deixo o Claude escrever, reviso o que sai e só ponho a mão quando alguma coisa não fecha.
+Preciso deixar uma coisa clara antes de continuar. A estatística e a microeconomia deste texto eu entendo de verdade, é bagagem de faculdade que eu só estava com saudade de usar. Mas o código eu não sentei e digitei linha por linha. Virei um vibe coder preguiçoso faz tempo, descrevo o que preciso, deixo o Claude escrever, reviso o que sai e só ponho a mão quando alguma coisa não fecha.
 
-Isso vale ainda mais para a parte de simular a estratégia de aposta com Monte Carlo. Eu conhecia a teoria de forma bem solta, simulação estocástica e otimização eu vi de relance na faculdade e nunca tinha aplicado de verdade em nada com peso. Para sair da teoria solta e virar um programa que efetivamente escolhe a melhor estratégia, usei o Claude também como professor particular, fazendo pergunta básica até entender o suficiente para desconfiar de um resultado que não fazia sentido.
+Isso vale ainda mais pra parte de simular a estratégia com Monte Carlo. Simulação estocástica e otimização eu vi de relance na faculdade e nunca tinha aplicado em nada com peso. Pra sair da teoria solta e virar um programa que escolhe a melhor estratégia, usei o Claude como professor particular, fazendo pergunta básica até entender o suficiente pra desconfiar de um resultado que não fazia sentido.
 
-Dito isso, o motivo de precisar de simulação em vez de só maximizar valor esperado jogo a jogo é genuinamente interessante do ponto de vista de teoria dos jogos, e essa parte eu realmente entendo sem precisar de ajuda. Bolão é um jogo relativo, o que importa não é quantos pontos você faz, é se você faz mais pontos que os outros. Isso muda completamente a estratégia ótima dependendo da sua posição na tabela, e é o mesmo raciocínio usado para explicar por que gestores de fundo de investimento que estão perdendo para o benchmark tendem a assumir mais risco, enquanto quem está ganhando prefere só acompanhar o mercado de perto.
+Dito isso, o motivo de precisar de simulação em vez de só maximizar valor esperado jogo a jogo é a parte mais interessante, e essa eu entendo sem ajuda. Bolão é um jogo relativo, o que importa não é quantos pontos você faz, é se você faz mais que os outros. Isso muda a estratégia ótima dependendo da sua posição na tabela, o mesmo raciocínio que explica por que gestor de fundo perdendo para o benchmark assume mais risco, enquanto quem está ganhando prefere só acompanhar o mercado de perto.
 
 | Situação na tabela | O que a simulação recomenda | A lógica |
 |---|---|---|
@@ -78,7 +78,7 @@ Dito isso, o motivo de precisar de simulação em vez de só maximizar valor esp
 | No meio do pelotão | Maximizar valor esperado jogo a jogo | Sem vantagem relativa clara, então joga pelo ótimo individual |
 | Atrás na tabela | Diferenciar do palpite óbvio | Precisa de um resultado raro para ultrapassar, e copiar todo mundo garante ficar para trás |
 
-A simulação roda milhares de rodadas hipotéticas dos jogos que restam, sorteando tanto os placares reais quanto os palpites prováveis dos meus adversários, e escolhe a estratégia que maximiza a probabilidade de eu terminar em primeiro no fim de tudo, não a que maximiza pontos esperados isoladamente.
+A simulação roda milhares de rodadas hipotéticas dos jogos que restam, sorteando tanto os placares reais quanto os palpites prováveis dos meus adversários, e escolhe a estratégia que maximiza a chance de eu terminar em primeiro, não a que maximiza pontos esperados isoladamente.
 
 <div class="diagrama">
 <svg viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama mostrando a simulação de Monte Carlo escolhendo entre três estratégias dependendo da posição na tabela do bolão">
@@ -121,14 +121,14 @@ A simulação roda milhares de rodadas hipotéticas dos jogos que restam, sortea
 
 ## Testando contra o mercado, sem trapacear com o futuro
 
-A parte da qual eu mais me orgulho não é o daemon que fica apostando sozinho, é o backtest. Eu queria saber se meu palpite estava realmente melhor que simplesmente confiar cegamente na odd de mercado, e para isso não dá para usar qualquer atalho.
+A parte de que eu mais me orgulho não é o daemon que aposta sozinho, é o backtest. Eu queria saber se meu palpite estava mesmo melhor que confiar cegamente na odd de mercado, e pra isso não dá pra usar atalho.
 
-O erro clássico de quem faz esse tipo de teste é vazamento de dados. Se eu pegasse o rating de Elo de hoje de cada seleção para prever um jogo de 2022, esse rating já contém a informação do resultado daquele jogo, porque ele foi atualizado depois que o jogo aconteceu. Isso deixa o backtest artificialmente bonito e completamente inútil. A solução foi calcular meu próprio Elo em ordem cronológica, atualizando rating jogo a jogo e fotografando o valor de cada seleção exatamente antes do jogo que eu quero avaliar, nunca depois.
+O erro clássico desse tipo de teste é vazamento de dados. Se eu pegasse o rating de Elo de hoje pra prever um jogo de 2022, esse rating já contém o resultado daquele jogo, porque foi atualizado depois que ele aconteceu. Isso deixa o backtest artificialmente bonito e completamente inútil. Calculei meu próprio Elo em ordem cronológica, atualizando jogo a jogo e fotografando o valor de cada seleção exatamente antes do jogo que eu quero avaliar, nunca depois.
 
-Com isso em mãos, comparei meu Elo caseiro contra as previsões de mercado de uma Copa passada, usando RPS, que é uma métrica pensada para previsões com categorias ordenadas, tipo vitória, empate e derrota, em vez de acurácia simples que trata todo erro como igual. E como uma comparação só não prova nada, usei bootstrap pareado para checar se a diferença entre os dois métodos era estatisticamente real ou só ruído de amostra pequena. Esse tipo de cuidado é chato de fazer e ninguém dá like por isso, mas é a diferença entre um resultado que significa algo e um número bonito que não sobrevive à próxima Copa.
+Com isso em mãos, comparei meu Elo caseiro contra as previsões de mercado de uma Copa passada usando RPS, uma métrica pensada pra previsão com categorias ordenadas, tipo vitória, empate e derrota, em vez de acurácia simples que trata todo erro como igual. E como uma comparação só não prova nada, usei bootstrap pareado pra checar se a diferença era real ou ruído de amostra pequena. Esse cuidado é chato e ninguém dá like por isso, mas é o que separa um resultado que significa algo de um número bonito que não sobrevive à próxima Copa.
 
 ## Terceiro lugar, e olha que já foi bom
 
-Ao fim da Copa, terminei em terceiro lugar no bolão. Não ganhei nada, meus amigos ainda tiram sarro dizendo que perdi para gente que só chuta sem nenhum modelo, e tecnicamente eles têm razão. Mas o objetivo real nunca foi o prêmio, foi passar um mês relembrando Poisson, viés de mercado e simulação estocástica numa desculpa com prazo de validade e apito inicial.
+Ao fim da Copa, terminei em terceiro. Não ganhei nada, meus amigos ainda tiram sarro dizendo que perdi pra gente que só chuta sem modelo nenhum, e tecnicamente eles têm razão. Mas o objetivo real nunca foi o prêmio, foi passar um mês relembrando Poisson, viés de mercado e simulação estocástica numa desculpa com prazo de validade e apito inicial.
 
 Se um dia rolar outra Copa, o modelo está aí, pronto para tentar de novo. Da próxima vez talvez eu chegue em segundo.

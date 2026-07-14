@@ -1,5 +1,5 @@
 export const TITULO_SITE = "Brenno Alves";
-export const DESCRICAO_SITE = "Portfólio de Brenno Alves — dados, automação e gestão de projetos de desenvolvimento.";
+export const DESCRICAO_SITE = "Portfólio de Brenno Alves. Dados, automação e gestão de projetos de desenvolvimento.";
 
 type Projeto = {
   url: string;
@@ -11,29 +11,29 @@ type Projeto = {
 export const projetos: Record<string, Projeto> = {
   "Analisador Fiscal OCR": {
     url: "https://github.com/BrennoAlves/reembolsinho-amazon-q",
-    descricao: "Aplicação que automatiza análise de canhotos de maquininha usando AWS Textract, extraindo dados fiscais e categorizando despesas automaticamente.",
+    descricao: "Lê canhoto de maquininha com AWS Textract, extrai os dados fiscais e categoriza a despesa sozinho.",
     tags: ["Python", "AWS Textract", "OCR", "BrasilAPI"],
     destaque: true
   },
   "Corretor de Localidades": {
     url: "https://github.com/BrennoAlves/corretor-localidade",
-    descricao: "Script que usa modelo all-MiniLM-L6-v2 para corrigir automaticamente erros semânticos em nomes de bairros e cidades usando similaridade de cosseno.",
+    descricao: "Corrige erro em nome de bairro e cidade por similaridade de cosseno, com o modelo all-MiniLM-L6-v2.",
     tags: ["Python", "Machine Learning", "NLP", "SentenceTransformer"],
     destaque: true
   },
   "WebScraping Rua CEP": {
     url: "https://github.com/BrennoAlves/webscraping-Rua-cep",
-    descricao: "Ferramenta de webscraping para extrair dados de nomes de bairros do site ruacep.com.br, útil para normalização de dados geográficos.",
+    descricao: "Extrai nomes de bairros do site ruacep.com.br, pra normalizar dado geográfico.",
     tags: ["Python", "Web Scraping", "BeautifulSoup", "Requests"]
   },
   "Preenchedor Forms": {
     url: "https://github.com/BrennoAlves/preenchedor",
-    descricao: "Script Python para automatizar preenchimento de Google Forms de forma aleatória ou com dados específicos, útil para testes e automação.",
+    descricao: "Preenche Google Forms sozinho, aleatório ou com dados definidos, pra teste e automação.",
     tags: ["Python", "Selenium", "Automação", "Google Forms"]
   },
   "CLI Tools": {
     url: "https://github.com/BrennoAlves/cli-tools",
-    descricao: "Coleção de ferramentas de linha de comando desenvolvidas em Python para automatizar tarefas do dia a dia e aumentar produtividade.",
+    descricao: "Ferramentas de linha de comando em Python pras tarefas chatas do dia a dia.",
     tags: ["Python", "CLI", "Automação", "Ferramentas"]
   }
 };

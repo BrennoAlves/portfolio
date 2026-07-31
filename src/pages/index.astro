@@ -55,7 +55,7 @@ const skills = [
       <article class="md:flex-row-reverse md:justify-end md:gap-12">
         <div class="flex flex-col sm:flex-row gap-4">
           <div class="col-span-2 flex flex-col gap-4 md:gap-6 my-auto">
-            <h1 class="text-3xl font-mono font-semibold tracking-tight hero-title">Prazer, Brenno.</h1>
+            <h1 class="text-3xl font-mono font-semibold tracking-tight">Prazer, Brenno.</h1>
             <p class="w-auto sm:w-[85%] md:w-[90%] leading-6 opacity-70 hero-in" style="--d: 350ms">
               Fiz meu primeiro curso de programação aos 10 anos e fui pra Economia por causa da estatística. Comecei como estagiário de dados, virei analista e hoje sou sócio na <a class="font-normal text-primary" href="https://www.dataclix.com.br/">DataClix</a>, onde cuido de dados e da gestão dos projetos de desenvolvimento. Este site tem alguns projetos de estudo meus. Nas horas vagas, faço pão, tento tocar baixo e cuido da minha gata gorda.
             </p>
@@ -89,7 +89,7 @@ const skills = [
           <div class="mx-auto mt-6 sm:mt-0 hero-photo" style="--d: 250ms">
             <div class="avatar flex-items-center mx-auto sm:flex-row">
               <div class="w-60 rounded">
-                <Image src={perfilFoto} alt="Foto do Brenno" loading="eager" fetchpriority="high" decoding="async" width={240} height={320} densities={[1, 2]} />
+                <Image src={perfilFoto} alt="Foto do Brenno" loading="eager" fetchpriority="high" decoding="async" width={240} height={291} densities={[1, 2]} />
               </div>
             </div>
           </div>
@@ -224,36 +224,3 @@ const skills = [
     }
   }
 </style>
-
-<script>
-  // título decodifica de glifos embaralhados, esquerda → direita
-  function scramble() {
-    const el = document.querySelector('.hero-title');
-    if (!(el instanceof HTMLElement) || el.dataset.done) return;
-    el.dataset.done = '1';
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const titulo = el; // narrowing não sobrevive a closures
-    const alvo = el.textContent?.trim() ?? '';
-    if (!alvo) return;
-    const glifos = '01<>[]{}/#$%&*+=~';
-    const dur = 900;
-    const t0 = performance.now();
-    function frame(agora: number) {
-      const p = Math.min(1, (agora - t0) / dur);
-      const travados = Math.floor(alvo.length * p);
-      let saida = '';
-      for (let i = 0; i < alvo.length; i++) {
-        const c = alvo[i];
-        saida += i < travados || c === ' ' || c === ',' || c === '.'
-          ? c
-          : glifos[(Math.random() * glifos.length) | 0];
-      }
-      titulo.textContent = saida;
-      if (p < 1) setTimeout(() => requestAnimationFrame(frame), 35);
-      else titulo.textContent = alvo;
-    }
-    requestAnimationFrame(frame);
-  }
-  scramble();
-  document.addEventListener('astro:page-load', scramble);
-</script>

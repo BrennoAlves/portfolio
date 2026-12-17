@@ -10,7 +10,11 @@ export function iniciaAbajur() {
     try { localStorage.setItem('tema', tema); } catch { /* sem storage */ }
     toque(1500, 0.16, 0.03, 'square');
     setTimeout(() => toque(900, 0.12, 0.03, 'square'), 60);
-    const aplica = () => { html.dataset.theme = tema; };
+    const aplica = () => {
+      html.dataset.theme = tema;
+      // de noite ela dorme, mesmo com o mouse do lado
+      if (tema === 'noite') document.getElementById('gata')?.classList.remove('alerta');
+    };
     if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) { aplica(); return; }
     const r = btn.getBoundingClientRect();
     html.style.setProperty('--luz-x', `${r.left + r.width / 2}px`);

@@ -9,7 +9,7 @@ import { Image, getImage } from "astro:assets";
 import perfilFoto from "../assets/perfil.webp";
 import retrato from "../assets/retrato.webp";
 
-const homeDescription = "Sócio na DataClix, de estagiário de dados a analista a sócio. Projetos e pesquisas em dados, automação e gestão de desenvolvimento.";
+const homeDescription = "Site do Brenno Alves, economista e sócio da DataClix. Projetos por curiosidade, pesquisas com dados públicos e uma gata gorda.";
 
 const perfilOtimizado = await getImage({ src: perfilFoto, width: perfilFoto.width, height: perfilFoto.height });
 
@@ -42,9 +42,9 @@ const personSchema = {
         <div class="fala">
           <h1>Prazer, Brenno.</h1>
           <p>
-            Fiz meu primeiro curso de programação aos 10 anos e fui para Economia por causa da estatística. Comecei como estagiário de dados, virei analista e hoje sou sócio da <a href="https://www.dataclix.com.br/">DataClix</a>, onde cuido dos dados e dos projetos de desenvolvimento.
+            Sou economista e sócio da <a href="https://www.dataclix.com.br/">DataClix</a>, onde cuido dos dados e dos projetos de desenvolvimento. Na prática, é bastante reunião e alguém perguntando quando fica pronto.
           </p>
-          <p>Aqui ficam os projetos que eu faço para matar a saudade de estudar. Nas horas vagas faço pão, tento tocar baixo e cuido da minha gata gorda.</p>
+          <p>Aqui ficam as coisas que eu faço por curiosidade. Tem um bolão que eu perdi, um programa que me dá notícia ruim e umas pesquisas com dado público. Fora do computador eu faço pão, tento tocar baixo e obedeço à minha gata gorda.</p>
         </div>
         <div class="palco">
           <Image class="retrato" src={retrato} alt="Desenho do Brenno" loading="eager" fetchpriority="high" width={200} densities={[1, 2]} />

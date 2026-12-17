@@ -1,0 +1,15 @@
+---
+// chance de terminar na frente = Φ(vantagem / desvio). é a lógica do artigo na forma mais simples
+import Grafico from './Grafico.astro';
+---
+<Grafico tipo="risco" titulo="Inventar moda ajuda quem está atrás" nota="Versão de guardanapo da simulação. Só dois jogadores e diferença final com distribuição normal.">
+  <div class="controles um"><label>Pontos de diferença na tabela <output data-o="gap">6</output><input type="range" data-r="gap" min="1" max="15" step="1" value="6" /></label></div>
+  <svg viewBox="0 0 640 320" class="plano" tabindex="0" role="img" aria-label="Conforme os palpites ficam mais ousados, a chance de quem está na frente cai para perto de 50 por cento e a de quem está atrás sobe para perto de 50 por cento.">
+    {[0, 25, 50, 75, 100].map((p) => <><line class="grade" x1="44" x2="520" y1={272 - p * 2.5} y2={272 - p * 2.5} /><text class="eixo fim" x="36" y={277 - p * 2.5}>{p}%</text></>)}
+    <text class="eixo" x="44" y="304">palpite igual ao da galera</text><text class="eixo fim" x="520" y="304">palpite maluco</text>
+    <path class="serie s1" data-s="frente" /><path class="serie s2" data-s="atras" />
+    <text class="nome" data-n="frente" x="530">na frente</text><text class="nome" data-n="atras" x="530">atrás</text>
+    <g class="mira"><line y1="22" y2="272" /><circle class="s1" r="5" /><circle class="s2" r="5" /></g>
+    <rect class="toque" x="44" y="10" width="476" height="270" />
+  </svg>
+</Grafico>

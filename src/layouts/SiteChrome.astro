@@ -1,44 +1,72 @@
 ---
-import QuincunxFooter from "../components/QuincunxFooter.astro";
-
 const { pathname } = Astro.url;
-const isProjetos = pathname.includes('/projetos');
-const isPesquisas = pathname.includes('/pesquisas');
-const titulo = isProjetos ? 'criando' : isPesquisas ? 'investigando' : 'bem-vindo';
+const aqui = (p: string) => (pathname.startsWith(p) ? 'page' : undefined);
 ---
-
-<div class="container">
-  <header class="header" transition:name="site-header">
-    <a href="/" class="logo"><span class="logo-path">~/</span>{titulo}</a>
-    <nav class="nav">
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/projetos">Projetos</a></li>
-        <li><a href="/pesquisas">Pesquisas</a></li>
-        <li>
-          <button id="theme-toggle" data-cuelume-toggle aria-label="Alternar tema claro/escuro">◐</button>
-        </li>
-      </ul>
+<div class="folha">
+  <header class="topo">
+    <a href="/" class="nome">Brenno Alves</a>
+    <nav aria-label="Principal">
+      <a href="/projetos" aria-current={aqui('/projetos')}>Projetos</a>
+      <a href="/pesquisas" aria-current={aqui('/pesquisas')}>Pesquisas</a>
+      <button type="button" id="som" aria-pressed="true" aria-label="Som do site" title="Som do site">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500Z" /><path class="onda" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" /><path class="mudo" d="m16 9.500 5 5m0-5-5 5" /></svg>
+      </button>
     </nav>
   </header>
   <slot />
+  <footer class="rodape">
+    <span>A gata gorda revisou cada linha desse site.</span>
+    <span class="contatos">
+      <a href="https://www.linkedin.com/in/brennonogueiraalves/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a href="https://github.com/BrennoAlves" target="_blank" rel="noreferrer">GitHub</a>
+      <a href="mailto:brenno1231@outlook.com">Email</a>
+    </span>
+  </footer>
 </div>
-<QuincunxFooter />
 
 <script>
   import { showEasterEgg } from '../scripts/easter-egg';
-  import { initSpotlight } from '../scripts/spotlight';
-  import { initThemeToggle } from '../scripts/theme-toggle';
-  import { bindSounds, decorateSounds } from '../scripts/sound-decoration';
-  import { initRevealObserver } from '../scripts/reveal-observer';
+  import { iniciaSom, somLigado, trocaSom, toque, nota, estala } from '../scripts/som';
+  import { iniciaCordas } from '../scripts/corda';
+  import { iniciaAbajur } from '../scripts/abajur';
+  import { iniciaGata } from '../scripts/gata';
+  import { iniciaGraficos } from '../scripts/graficos';
 
   showEasterEgg();
-  initSpotlight();
-  initThemeToggle();
-  bindSounds();
+  iniciaSom();
+  iniciaCordas();
+  iniciaAbajur();
+  iniciaGata();
+  iniciaGraficos();
 
+  const escreveSom = () => {
+    const b = document.getElementById('som');
+    if (!b) return;
+    b.setAttribute('aria-pressed', String(somLigado()));
+  };
+
+  document.addEventListener('click', (e) => {
+    const t = e.target instanceof Element ? e.target : null;
+    if (t?.closest('#som')) {
+      if (trocaSom()) nota(98, 0.4);
+      escreveSom();
+    } else if (t?.closest('.pao')) {
+      t.closest('.pao')?.classList.toggle('cresce');
+      estala();
+    } else if (t?.closest('a')) {
+      toque(220, 0.2, 0.06);
+    }
+  });
+  document.addEventListener('pointerover', (e) => {
+    const p = e.target instanceof Element ? e.target.closest('.pao') : null;
+    if (p && e.pointerType === 'mouse' && !(e.relatedTarget instanceof Node && p.contains(e.relatedTarget))) estala();
+  });
+
+  // capa fora da tela não anima
+  const io = new IntersectionObserver((es) => es.forEach((x) => x.target.classList.toggle('parada', !x.isIntersecting)), { rootMargin: '80px' });
   document.addEventListener('astro:page-load', () => {
-    initRevealObserver();
-    decorateSounds();
+    escreveSom();
+    io.disconnect();
+    document.querySelectorAll('.capa').forEach((c) => io.observe(c));
   });
 </script>

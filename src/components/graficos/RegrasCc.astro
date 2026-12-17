@@ -1,0 +1,19 @@
+---
+import Grafico from './Grafico.astro';
+const ev = [['Backup concluído', 0], ['Disco em 70%', 0], ['Disco em 90%', 1], ['Serviço fora do ar', 1]];
+const x = (h: number) => 20 + h * 25;
+---
+<Grafico tipo="regras" titulo="Escolhe a hora e o problema" nota="As regras são as do cc, com a janela de silêncio das 22h às 8h.">
+  <div class="opcoes" role="group" aria-label="O que aconteceu">
+    {ev.map(([n, c], i) => <button type="button" data-critico={c} aria-pressed={i === 0 ? 'true' : 'false'}>{n}</button>)}
+  </div>
+  <svg viewBox="0 0 640 112" class="dia" aria-hidden="true">
+    <rect class="noite" x={x(0)} y="38" width={x(8) - x(0)} height="34" rx="9" /><rect class="noite" x={x(22)} y="38" width={x(24) - x(22)} height="34" rx="9" />
+    <line class="base" x1={x(0)} x2={x(24)} y1="72" y2="72" />
+    {[0, 4, 8, 12, 16, 20, 24].map((h) => <text class="eixo meio" x={x(h)} y="98">{h}h</text>)}
+    <path class="espera" />
+    <circle class="origem" r="7" cy="72" /><circle class="entrega" r="7" cy="72" />
+  </svg>
+  <div class="controles um"><label>Aconteceu às <output data-o="hora">3h</output><input type="range" data-r="hora" min="0" max="23" step="1" value="3" /></label></div>
+  <div class="telegram" aria-live="polite"><span class="marca-cc">cc</span><div><strong></strong><p></p></div></div>
+</Grafico>

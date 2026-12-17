@@ -1,0 +1,16 @@
+---
+import Grafico from './Grafico.astro';
+const g = [{ n: 'Rede pública', v: 63, t: 'são da classe E, com renda de até 2 mil', c: 's1' }, { n: 'Rede privada', v: 37, t: 'são da classe C, com renda de 4 a 10 mil', c: 's2' }];
+---
+<Grafico tipo="perfil" titulo="De cada 100 alunos, a classe mais comum" nota="Só a classe mais comum de cada rede está pintada. O cinza junta todas as outras.">
+  <div class="perfis">
+    {g.map((r) => (
+      <div>
+        <svg viewBox="0 0 200 200" role="img" aria-label={`${r.n}, ${r.v} de cada 100 ${r.t}`}>
+          {Array.from({ length: 100 }, (_, i) => <circle class={i < r.v ? r.c : 'resto'} style={`--i:${i}`} cx={10 + (i % 10) * 20} cy={10 + Math.floor(i / 10) * 20} r="6.500" />)}
+        </svg>
+        <p><strong>{r.v}</strong> da {r.n.toLowerCase()} {r.t}</p>
+      </div>
+    ))}
+  </div>
+</Grafico>

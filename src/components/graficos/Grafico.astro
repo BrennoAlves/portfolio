@@ -1,0 +1,9 @@
+---
+interface Props { titulo: string; nota?: string; tipo: string; largo?: boolean }
+const { titulo, nota, tipo } = Astro.props;
+---
+<figure class="grafico" data-grafico={tipo}>
+  <figcaption>{titulo}</figcaption>
+  <slot />
+  {nota && <p class="nota">{nota}</p>}
+</figure>

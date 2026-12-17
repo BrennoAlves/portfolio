@@ -1,0 +1,59 @@
+---
+// o anel é o disco enchendo em silêncio. quando passa do limite, o aviso chega e a gata espia
+---
+<svg viewBox="0 0 800 450" role="img" aria-label="Um medidor de disco enche até 96 por cento e chega a mensagem do cc, o disco encheu. A gata espia por trás do aviso.">
+  <rect class="fundo" width="800" height="450" />
+  <g class="medidor">
+    <circle class="trilho" r="104" />
+    <circle class="anel" r="104" pathLength="100" transform="rotate(-90)" />
+    <g class="nums">{[62, 71, 80, 88, 96].map((n, i) => <text style={`--i:${i}`} class={`n n${i}`} y="13">{n}%</text>)}</g>
+    <text class="rot" y="46">do disco</text>
+  </g>
+  <g class="espia" transform="translate(566 82)">
+    <g class="sobe">
+      <path class="pelo" d="M-40 82C-44 62-43 40-39 25c1-5 6-6 9-2l16 17c9-3 20-3 29 0l16-17c3-4 8-3 9 2 4 15 5 37 1 57Z" />
+      <path d="M-34 34l13 13-12 10ZM35 34 22 47l12 10Z" fill="#e9a596" />
+      <path d="M12 38c6 6 5 14 1 18-4-5-6-11-1-18ZM-16 56c8-6 16 0 17 11 1 8 4 10 4 16H-9c1-8-14-20-7-27Z" fill="#e8995a" />
+      <g class="olhos"><ellipse cx="-23" cy="70" rx="6.500" ry="7.500" fill="#d9d27a" /><ellipse cx="-22" cy="71" rx="2.300" ry="5.500" /><ellipse cx="24" cy="70" rx="6.500" ry="7.500" fill="#d9d27a" /><ellipse cx="25" cy="71" rx="2.300" ry="5.500" /></g>
+    </g>
+  </g>
+  <g class="aviso">
+    <rect class="papel" x="410" y="166" width="328" height="104" rx="22" />
+    <circle cx="464" cy="218" r="28" class="marca" />
+    <text x="464" y="225" class="sigla">cc</text>
+    <text x="508" y="208" class="titulo">cc</text><text x="712" y="207" class="rot dir">agora</text>
+    <text x="508" y="239" class="msg">o disco encheu</text>
+  </g>
+</svg>
+<style>
+  svg { --t: 9s; }
+  .fundo { fill: var(--azul-fundo); }
+  .medidor { animation: abre var(--t) infinite; animation-delay: var(--ini, 0s); }
+  .trilho, .anel { fill: none; stroke-width: 22; }
+  .trilho { stroke: var(--azul-tinta); opacity: .14; }
+  .anel { stroke: var(--azul-tinta); stroke-linecap: round; stroke-dasharray: 62 100; animation: anel var(--t) infinite; animation-delay: var(--ini, 0s); }
+  .n { font: 650 50px var(--fonte); letter-spacing: -.03em; fill: var(--tinta); text-anchor: middle; opacity: 0; animation-duration: var(--t); animation-timing-function: step-end; animation-iteration-count: infinite; animation-delay: var(--ini, 0s); }
+  .n0 { animation-name: n0; } .n1 { animation-name: n1; } .n2 { animation-name: n2; } .n3 { animation-name: n3; } .n4 { animation-name: n4; }
+  .rot { font: 500 19px var(--fonte); fill: var(--suave); text-anchor: middle; }
+  .dir { text-anchor: end; font-size: 17px; }
+  .papel { fill: var(--papel); }
+  .marca { fill: var(--azul-tinta); }
+  .sigla { font: 650 22px var(--fonte); fill: var(--papel); text-anchor: middle; }
+  .titulo { font: 650 21px var(--fonte); fill: var(--tinta); }
+  .msg { font: 450 22px var(--fonte); fill: var(--tinta); }
+  .aviso { transform-box: fill-box; transform-origin: 50% 50%; filter: drop-shadow(0 12px 24px rgb(0 0 0 / .09)); animation: aviso var(--t) infinite; animation-delay: var(--ini, 0s); }
+  .sobe { animation: sobe var(--t) infinite; animation-delay: var(--ini, 0s); }
+  .pelo { fill: #2f2b28; stroke: var(--traco); stroke-width: 3.5; }
+  .olhos { transform-box: fill-box; transform-origin: 50% 50%; animation: pisca 3s infinite; }
+  .olhos ellipse:not([fill]) { fill: #2f2b28; }
+  @keyframes abre { 0%, 42% { transform: translate(400px, 225px); animation-timing-function: cubic-bezier(.3,1,.3,1); } 50%, 91% { transform: translate(232px, 225px); animation-timing-function: cubic-bezier(.4,0,.2,1); } 98%, 100% { transform: translate(400px, 225px); } }
+  @keyframes anel { 0%, 4% { stroke-dasharray: 62 100; stroke: var(--azul-tinta); } 34% { stroke-dasharray: 88 100; stroke: var(--azul-tinta); } 42%, 88% { stroke-dasharray: 96 100; stroke: var(--alerta); } 96%, 100% { stroke-dasharray: 62 100; stroke: var(--azul-tinta); } }
+  @keyframes n0 { 0% { opacity: 1; } 12% { opacity: 0; } 93% { opacity: 1; } }
+  @keyframes n1 { 0% { opacity: 0; } 12% { opacity: 1; } 21% { opacity: 0; } }
+  @keyframes n2 { 0% { opacity: 0; } 21% { opacity: 1; } 30% { opacity: 0; } }
+  @keyframes n3 { 0% { opacity: 0; } 30% { opacity: 1; } 40% { opacity: 0; } }
+  @keyframes n4 { 0% { opacity: 0; } 40% { opacity: 1; } 93% { opacity: 0; } }
+  @keyframes aviso { 0%, 44% { opacity: 0; transform: translateY(26px) scale(.95); animation-timing-function: cubic-bezier(.2,1.4,.4,1); } 51%, 89% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; transform: none; } }
+  @keyframes sobe { 0%, 56% { transform: translateY(84px); opacity: 0; animation-timing-function: cubic-bezier(.2,1.2,.4,1); } 56.1% { opacity: 1; } 64%, 82% { transform: translateY(2px); opacity: 1; } 88% { transform: translateY(84px); opacity: 1; } 88.1%, 100% { transform: translateY(84px); opacity: 0; } }
+  @keyframes pisca { 0%, 90%, 100% { transform: none; } 95% { transform: scaleY(.1); } }
+</style>

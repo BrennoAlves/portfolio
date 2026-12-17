@@ -1,0 +1,29 @@
+---
+// todo mundo começa na mesma linha e se separa pela renda. a altura é a diferença real do artigo
+const classes = [['E', 0], ['D', 8], ['C', 16], ['B', 22], ['A', 25]].map(([c, p], i) => ({ c, p: Number(p), x: 136 + i * 132, y: 292 - Number(p) * 6.4 }));
+let s = 11;
+const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const g = () => (r() + r() + r() + r() - 2) * 1.2;
+const pontos = classes.flatMap((k, i) => Array.from({ length: 20 }, () => ({ i, x: k.x + g() * 24, y: 292 + g() * 24, dy: k.y - 292, d: r() * 0.5 })));
+---
+<svg viewBox="0 0 800 450" role="img" aria-label="Pontos de alunos começam na mesma altura e se separam pela classe de renda. D sobe 8 por cento, C 16, B 22 e A 25 em relação à classe E.">
+  <rect class="fundo" width="800" height="450" />
+  <path class="base" d="M70 292H730" />
+  {classes.map((k, i) => <rect class="coluna" style={`--dy:${k.y - 292}px;--i:${i}`} x={k.x - 46} y="248" width="92" height="88" rx="24" />)}
+  {pontos.map((q) => <circle class="aluno" cx={q.x.toFixed(1)} cy={q.y.toFixed(1)} r="5.200" style={`--dy:${q.dy}px;--d:${(q.i * 0.1 + q.d).toFixed(2)}s`} />)}
+  {classes.map((k) => <text class="classe" x={k.x} y="392">{k.c}</text>)}
+  {classes.map((k, i) => k.p > 0 && <text class="dif" style={`--i:${i}`} x={k.x} y={k.y - 60}>+{k.p}%</text>)}
+</svg>
+<style>
+  .fundo { fill: var(--amarelo-fundo); }
+  .base { stroke: var(--amarelo-tinta); stroke-width: 2.5; stroke-dasharray: 2 9; stroke-linecap: round; opacity: .5; }
+  .coluna { fill: var(--amarelo-tinta); fill-opacity: .12; }
+  .aluno { fill: var(--amarelo-tinta); fill-opacity: .85; }
+  .classe { font: 650 25px var(--fonte); fill: var(--tinta); text-anchor: middle; }
+  .dif, .aluno, .coluna { animation-fill-mode: backwards !important; }
+  .dif { font: 650 24px var(--fonte); letter-spacing: -.01em; fill: var(--amarelo-tinta); text-anchor: middle; animation: dif 9s infinite; animation-delay: calc(var(--i) * .12s + var(--ini, 0s)); }
+  .coluna { animation: separa 9s infinite; animation-delay: calc(var(--i) * .1s + var(--ini, 0s)); }
+  .aluno { animation: separa 9s infinite; animation-delay: calc(var(--d) + var(--ini, 0s)); }
+  @keyframes separa { 0%, 12% { transform: none; animation-timing-function: cubic-bezier(.3,1.35,.45,1); } 26%, 82% { transform: translateY(var(--dy)); animation-timing-function: cubic-bezier(.5,0,.3,1); } 93%, 100% { transform: none; } }
+  @keyframes dif { 0%, 24% { opacity: 0; transform: translateY(10px); } 31%, 80% { opacity: 1; transform: none; } 85%, 100% { opacity: 0; transform: none; } }
+</style>

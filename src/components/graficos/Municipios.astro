@@ -1,0 +1,30 @@
+---
+import Grafico from './Grafico.astro';
+import dados from './municipios.json';
+type Estado = typeof dados.sp;
+const W = 600, H = 360, X = 30, Y = 10;
+const linha = (l: number[][]) => `M${X + l[0][0] * W} ${Y + l[0][1] * H}L${X + l[1][0] * W} ${Y + l[1][1] * H}`;
+const milhar = (n: number) => Math.round(n).toLocaleString('pt-BR');
+const marcas = ['100 mil', '1.000', '10'].map((t, q) => ({ t, y: Y + ((86 + q * 233.6) / 687) * H }));
+const estados: [string, string, Estado][] = [['sp', 'São Paulo', dados.sp], ['rj', 'Rio de Janeiro', dados.rj]];
+---
+<Grafico tipo="municipios" titulo="População e unidades, município por município" nota="Redesenhado a partir dos gráficos originais da pesquisa, em escala logarítmica. Valores aproximados. Em São Paulo alguns pontos colados um no outro ficaram de fora.">
+  <div class="opcoes" role="group" aria-label="Estado">
+    {estados.map(([k, n], i) => <button type="button" data-uf={k} aria-pressed={i ? 'false' : 'true'}>{n}</button>)}
+  </div>
+  {estados.map(([k, n, e], i) => (
+    <svg viewBox="0 0 640 400" data-uf={k} class:list={["plano", { some: i > 0 }]} role="img" aria-label={`Municípios de ${n} em relação à linha do Sudeste`}>
+      <clipPath id={`corte-${k}`}><rect x={X} y={Y} width={W} height={H} /></clipPath>
+      <line class="grade" x1={X} x2={X + W} y1={Y + H} y2={Y + H} />
+      {marcas.map(({ t, y }) => <><line class="grade" x1={X} x2={X + W} y1={y} y2={y} /><text class="eixo" x={X} y={y - 5}>{t}</text></>)}
+      <g clip-path={`url(#corte-${k})`}><path class="ref" d={linha(e.sudeste)} /></g>
+      {e.outros.map(([x, y]) => <circle class="resto" cx={(X + x * W).toFixed(1)} cy={(Y + y * H).toFixed(1)} r="3.200" />)}
+      {e.nomes.map((m) => {
+        const cx = X + m.u * W, cy = Y + m.v * H, dir = m.l === 1 && cx < 560;
+        return <g class="cidade" tabindex="0" data-dica={`${milhar(m.uh)} unidades|${m.n}`}><circle class="toque" cx={cx} cy={cy} r="12" /><circle class="s1" cx={cx} cy={cy} r="5" />{m.l ? <text class={dir ? 'rotulo' : 'rotulo fim'} x={dir ? cx + 9 : cx - 9} y={cy + (dir ? 5 : -6)}>{m.n}</text> : null}</g>;
+      })}
+      <text class="eixo ref-nome" x={k === 'sp' ? 500 : 440} y="34" text-anchor="end">linha do Sudeste</text>
+      <text class="eixo" x={X} y="392">menos gente</text><text class="eixo fim" x={X + W} y="392">mais gente</text>
+    </svg>
+  ))}
+</Grafico>

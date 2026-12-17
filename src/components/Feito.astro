@@ -1,0 +1,15 @@
+---
+import Capa from './Capa.astro';
+import Tags from './Tags.astro';
+interface Props { id: string; url: string; titulo: string; frase: string; tags: string[]; nivel?: 'h2' | 'h3' }
+const { id, url, titulo, frase, tags, nivel = 'h3' } = Astro.props;
+const Titulo = nivel;
+---
+<a class="feito" href={url}>
+  <Capa id={id} />
+  <div class="feito-texto">
+    <Titulo>{titulo}</Titulo>
+    <p>{frase}</p>
+    <Tags tags={tags} />
+  </div>
+</a>

@@ -1,18 +1,22 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Prateleira from "../components/Prateleira.astro";
 ---
 
 <Layout title="404, fora do intervalo | Brenno Alves">
-  <main>
-    <div class="error-container">
-      <div class="content-wrapper">
-        <p class="eyebrow">erro 404</p>
-        <h1 class="err-title">Essa página saiu do intervalo de confiança.</h1>
-        <p class="message">
-          O endereço que você tentou não está na amostra. Mas já que chegou até aqui,
-          tenta manter a linha dentro do intervalo. Aviso, é mais difícil do que parece.
+  <main class="estreita">
+    <Prateleira>
+      <div class="abertura">
+        <h1>Essa página saiu do intervalo de confiança.</h1>
+        <p>
+          Esse endereço não está na amostra. Já que você veio até aqui, tenta manter
+          a linha dentro do intervalo. É mais difícil do que parece.
         </p>
-
+      </div>
+      <div class="chao"></div>
+    </Prateleira>
+    <div class="corpo">
+      <div class="content-wrapper">
         <div class="game-card">
           <div class="game-hud">
             <span>n = <span id="gn">0</span></span>
@@ -24,13 +28,13 @@ import Layout from "../layouts/Layout.astro";
             aria-label="Joguinho, mantenha a linha do gráfico dentro do intervalo entre as barras"
           ></canvas>
           <div class="game-foot">
-            <p class="instructions">clique, toque ou espaço pra linha subir</p>
+            <p class="instructions">clique, toque ou espaço para a linha subir</p>
             <button id="restartBtn" class="btn btn-outline btn-sm" hidden>Jogar de novo</button>
           </div>
         </div>
 
         <div class="nav-buttons">
-          <a href="/" class="btn btn-outline">← Voltar pra home</a>
+          <a href="/" class="btn btn-outline">Voltar para o início</a>
           <a href="/projetos" class="btn btn-outline">Ver projetos</a>
         </div>
       </div>
@@ -39,42 +43,9 @@ import Layout from "../layouts/Layout.astro";
 </Layout>
 
 <style>
-  .error-container {
-    min-height: 70vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1rem 0;
-  }
-
   .content-wrapper {
     max-width: 40rem;
     width: 100%;
-  }
-
-  .eyebrow {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    opacity: 0.5;
-    margin-bottom: 0.75rem;
-  }
-
-  .err-title {
-    font-family: var(--font-mono);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    font-size: clamp(1.5rem, 4.5vw, 2.25rem);
-    line-height: 1.2;
-    margin-bottom: 1rem;
-  }
-
-  .message {
-    opacity: 0.7;
-    line-height: 1.6;
-    margin-bottom: 2rem;
-    max-width: 34rem;
   }
 
   .game-card {
@@ -88,7 +59,6 @@ import Layout from "../layouts/Layout.astro";
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    font-family: var(--font-mono);
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
     opacity: 0.7;
@@ -115,7 +85,6 @@ import Layout from "../layouts/Layout.astro";
   }
 
   .instructions {
-    font-family: var(--font-mono);
     font-size: 0.6875rem;
     opacity: 0.5;
   }
@@ -139,7 +108,7 @@ import Layout from "../layouts/Layout.astro";
 </style>
 
 <script>
-  import { play } from 'cuelume';
+  import { nota, toque } from '../scripts/som';
 
   function initSparkline404() {
     const canvas = document.getElementById('game');
@@ -269,7 +238,7 @@ import Layout from "../layouts/Layout.astro";
 
     function morre() {
       modo = 'dead';
-      play('whisper');
+      toque(150, 0.3, 0.25);
       if (stateEl) stateEl.textContent = 'fora do intervalo';
       if (restartBtn) restartBtn.hidden = false;
       bateuRecorde = n > recorde;
@@ -383,7 +352,7 @@ import Layout from "../layouts/Layout.astro";
         texto([['clique ou aperte espaço', 13]]);
       } else if (modo === 'dead') {
         g.globalAlpha = 0.92;
-        texto([[`fora do intervalo com n = ${n}`, 14], [bateuRecorde ? 'novo recorde' : 'clique pra tentar de novo', 11]]);
+        texto([[`fora do intervalo com n = ${n}`, 14], [bateuRecorde ? 'novo recorde' : 'clique para tentar de novo', 11]]);
         g.globalAlpha = 1;
       }
     }
@@ -436,7 +405,7 @@ import Layout from "../layouts/Layout.astro";
             b.passou = true;
             n++;
             if (nEl) nEl.textContent = String(n);
-            play(n % 10 === 0 ? 'sparkle' : 'droplet');
+            if (n % 10 === 0) nota(196, 0.5); else toque(640, 0.12, 0.06, 'sine');
           }
         }
         barras = barras.filter((b) => b.x + bw > -w * 0.02);
@@ -491,7 +460,7 @@ import Layout from "../layouts/Layout.astro";
       if (document.hidden && modo === 'playing') {
         para();
         modo = 'idle';
-        if (stateEl) stateEl.textContent = 'pausado, clique pra voltar';
+        if (stateEl) stateEl.textContent = 'pausado, clique para voltar';
         desenha();
       }
     }

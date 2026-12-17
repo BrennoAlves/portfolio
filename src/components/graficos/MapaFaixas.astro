@@ -1,0 +1,16 @@
+---
+import Grafico from './Grafico.astro';
+import pontos from '../capas/sudeste.json';
+const faixas = ['nenhuma', 'até 10', '10 a 178', '178 a 3.481', '3.481 a 31.475', 'mais de 31.475'];
+const r = [2.2, 3, 4, 5.2, 6.8, 8.4];
+---
+<Grafico tipo="mapa" titulo="Onde as casas foram parar" nota="Cada ponto junta a área de alguns municípios e mostra a faixa que predomina ali, lida do mapa original da pesquisa. Dá para abrir o original ali em cima.">
+  <div class="opcoes" role="group" aria-label="Unidades por município">
+    <button type="button" data-faixa="todas" aria-pressed="true">Tudo</button>
+    {faixas.map((f, i) => <button type="button" data-faixa={i} aria-pressed="false">{f}</button>)}
+  </div>
+  <svg viewBox="0 0 640 520" class="mapa" role="img" aria-label="Mapa do Sudeste em pontos. Os maiores ficam na Grande São Paulo, no Triângulo Mineiro, no litoral do Rio e em Vitória.">
+    {(pontos as number[][]).map(([x, y, , c]) => <circle data-f={c} cx={(20 + x * 600).toFixed(1)} cy={(12 + y * 575).toFixed(1)} r={r[c]} />)}
+  </svg>
+  <details class="tabela"><summary>Ver o mapa original</summary><slot /></details>
+</Grafico>

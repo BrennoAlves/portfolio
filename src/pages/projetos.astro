@@ -1,57 +1,37 @@
 ---
-import ProjetosLayout from "../layouts/Projetos.astro";
-import PageIntro from "../components/PageIntro.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import ResearchCard from "../components/ResearchCard.astro";
-import { projetos } from "../consts";
-import { getCollection } from 'astro:content';
+import Layout from "../layouts/Layout.astro";
+import Prateleira from "../components/Prateleira.astro";
+import Corda from "../components/Corda.astro";
+import Feito from "../components/Feito.astro";
+import { feitos, projetos } from "../consts";
 
-const projetosComArtigo = await getCollection('projetos');
+const itens = feitos.filter((f) => f.url.startsWith("/projetos"));
 ---
 
-<ProjetosLayout description="Projetos de automação, NLP, OCR e análise de dados desenvolvidos por Brenno Alves.">
+<Layout title="Projetos | Brenno Alves" description="Projetos de automação, NLP, OCR e análise de dados desenvolvidos por Brenno Alves.">
   <main>
-    <div class="flex flex-col gap-12">
-      <PageIntro
-        title="Projetos"
-        description="Projetos que fiz pra testar um conceito, uma ferramenta, ou só pra experimentar."
-      />
-
-      {projetosComArtigo.length > 0 && (
-        <div class="flex flex-col gap-6">
-          <div class="section-head">
-            <h2 class="text-xl font-semibold">Com artigo completo</h2>
-            <span class="section-rule" aria-hidden="true"></span>
-            <span class="section-n">n = {projetosComArtigo.length}</span>
-          </div>
-          <div class="grid gap-6 sm:grid-cols-1 md:grid-cols-2">
-            {projetosComArtigo.map((projeto) => (
-              <ResearchCard
-                titulo={projeto.data.titulo}
-                descricao={projeto.data.descricao}
-                tags={projeto.data.tags}
-                url={`/projetos/${projeto.id}`}
-                includeDate={projeto.data.data}
-                ctaLabel="Ler artigo"
-                tipo="Artigo"
-              />
-            ))}
-          </div>
-        </div>
-      )}
-
-      <div class="flex flex-col gap-6">
-        <div class="section-head">
-          <h2 class="text-xl font-semibold">Outros projetos</h2>
-          <span class="section-rule" aria-hidden="true"></span>
-          <span class="section-n">n = {Object.keys(projetos).length}</span>
-        </div>
-        <div class="grid gap-6 sm:grid-cols-1 md:grid-cols-2">
-          {Object.entries(projetos).map(([nome, projeto]) => (
-            <ProjectCard nome={nome} descricao={projeto.descricao} tags={projeto.tags} url={projeto.url} />
-          ))}
-        </div>
+    <Prateleira>
+      <div class="abertura">
+        <h1>Projetos</h1>
+        <p>Coisas que eu fiz para testar uma ideia, aprender uma ferramenta ou ganhar dos meus amigos. A última não deu certo.</p>
       </div>
-    </div>
+      <div class="chao"></div>
+    </Prateleira>
+    <section class="parte">
+      <div class="feitos">
+        {itens.map((f) => <Feito {...f} nivel="h2" />)}
+      </div>
+    </section>
+    <Corda nota={110} espessura={2.2} nome="lá" />
+    <section class="parte">
+      <h2>Outros, direto no GitHub</h2>
+      <ul class="lista">
+        {Object.entries(projetos).map(([nome, p]) => (
+          <li>
+            <a class="linha" href={p.url} target="_blank" rel="noopener noreferrer"><strong>{nome}</strong><span>{p.descricao}</span></a>
+          </li>
+        ))}
+      </ul>
+    </section>
   </main>
-</ProjetosLayout>
+</Layout>

@@ -1,0 +1,20 @@
+---
+import Grafico from './Grafico.astro';
+const d = [['E', 'até 2 mil', 0], ['D', '2 a 4 mil', 8], ['C', '4 a 10 mil', 16], ['B', '10 a 20 mil', 22], ['A', 'mais de 20 mil', 25]].map(([c, r, p]) => ({ c: String(c), r: String(r), p: Number(p) }));
+---
+<Grafico tipo="escada" titulo="Quanto a nota passa da classe E" nota="Renda familiar em reais de 2019.">
+  <svg viewBox="0 0 640 300" class="plano" role="img" aria-label="Em relação à classe E, a nota é 8 por cento maior na D, 16 na C, 22 na B e 25 na A.">
+    <line class="grade" x1="20" x2="620" y1="226" y2="226" />
+    {d.map((k, i) => {
+      const x = 80 + i * 120, h = k.p * 7.4, sobe = i ? k.p - d[i - 1].p : 0;
+      return (
+        <g class="degrau" style={`--i:${i}`} tabindex="0" data-dica={k.p ? `+${k.p}%|Classe ${k.c}, ${sobe} pontos acima da ${d[i - 1].c}` : 'Base|Classe E, o ponto de comparação'}>
+          <rect class="toque" x={x - 56} y="10" width="112" height="280" />
+          {k.p ? <path class="s1" d={`M${x - 12} 226v${-(h - 4)}q0-4 4-4h16q4 0 4 4v${h - 4}z`} /> : <circle class="s1" cx={x} cy="226" r="5" />}
+          <text class="valor meio" x={x} y={212 - h}>{k.p ? `+${k.p}%` : 'base'}</text>
+          <text class="rotulo forte meio" x={x} y="254">{k.c}</text><text class="eixo meio" x={x} y="276">{k.r}</text>
+        </g>
+      );
+    })}
+  </svg>
+</Grafico>

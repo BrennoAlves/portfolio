@@ -1,0 +1,74 @@
+---
+// Monte Carlo de verdade: cada ponto é um jogo sorteado com Poisson (1,6 e 0,9 gol de média).
+// os pontos caem no placar que saiu e o mais provável vira o palpite
+const fat = [1, 1, 2, 6, 24, 120];
+const p = (l: number, k: number) => Math.exp(-l) * l ** k / fat[k];
+const L = 52, X0 = 92, Y0 = 66;
+const cel = Array.from({ length: 5 }, (_, b) => Array.from({ length: 6 }, (_, a) => ({ a, b, pr: p(1.6, a) * p(0.9, b) }))).flat();
+// sorteio com semente fixa, pra capa sair igual em todo build. fica a primeira em que o 1 x 0 também ganha na amostra
+function simula(semente: number) {
+  let s = semente * 7919;
+  const r = () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const sorteia = (l: number) => { let k = 0, t = r(); while (k < 5 && (t -= p(l, k)) > 0) k++; return k; };
+  const conta: Record<string, number> = {};
+  const jogos = Array.from({ length: 90 }, (_, i) => {
+    const a = sorteia(1.6), b = Math.min(4, sorteia(0.9));
+    conta[`${a}${b}`] = (conta[`${a}${b}`] ?? 0) + 1;
+    return { x: X0 + a * L + 9 + r() * 28, y: Y0 + b * L + 9 + r() * 28, t: 0.3 + i * 0.036 };
+  });
+  const maior = Math.max(...Object.entries(conta).filter(([k]) => k !== '10').map(([, n]) => n));
+  return { jogos, serve: (conta['10'] ?? 0) > maior + 1 };
+}
+let semente = 1;
+while (!simula(semente).serve) semente++;
+const { jogos } = simula(semente);
+const tentativas = ['2 x 1', '0 x 0', '1 x 1', '3 x 0', '1 x 2', '2 x 0'];
+const giro = tentativas.map((_, i) => `@keyframes giro${i}{0%{opacity:${i ? 0 : 1}}${i ? `${i * 7}%{opacity:1}` : ''}${(i + 1) * 7}%{opacity:0}${i ? '' : '98%{opacity:1}'}}`).join('');
+---
+<svg viewBox="0 0 800 450" role="img" aria-label="Simulação de placares. Pontos caem numa grade e o placar mais provável, 1 a 0, vira o palpite.">
+  <style is:inline set:html={giro}></style>
+  <rect class="fundo verde" width="800" height="450" />
+  <g transform="translate(0 32)">
+    {cel.map((c) => <rect class="cel" x={X0 + c.a * L} y={Y0 + c.b * L} width={L - 6} height={L - 6} rx="10" style={`--p:${Math.min(1, c.pr * 6.4).toFixed(3)}`} />)}
+    <rect class="alvo" x={X0 + L - 3} y={Y0 - 3} width={L} height={L} rx="13" />
+    {[0, 1, 2, 3, 4, 5].map((n) => <text class="eixo" x={X0 + n * L + 23} y={Y0 - 16}>{n}</text>)}
+    {[0, 1, 2, 3, 4].map((n) => <text class="eixo" x={X0 - 20} y={Y0 + n * L + 29}>{n}</text>)}
+    {jogos.map((j) => <circle class="jogo" cx={j.x} cy={j.y} r="3.600" style={`--t:${j.t.toFixed(2)}s`} />)}
+  </g>
+  <g class="palpite">
+    <rect class="papel" x="480" y="132" width="238" height="186" rx="22" />
+    <text class="rot" x="508" y="172">Palpite</text>
+    <g class="girando">{tentativas.map((t, i) => <text class="placar" style={`animation-name:giro${i}`} x="506" y="240">{t}</text>)}<text class="rot" x="508" y="286">simulando jogos</text></g>
+    <g class="certo"><text class="placar" x="506" y="240">1 x 0</text><text class="rot" x="508" y="286">13% de chance</text></g>
+  </g>
+  <g class="bola"><circle cx="0" cy="0" r="17" class="papel" /><path d="M0-7 6.700-2.200 4.100 5.700h-8.200L-6.700-2.200Z" class="cheio" /><path class="risco" d="M0-7v-9M6.700-2.200l8.500-3M4.100 5.700l5.500 7.500M-4.100 5.700l-5.500 7.500M-6.700-2.200l-8.500-3" /></g>
+</svg>
+<style>
+  .fundo.verde { fill: var(--verde-fundo); }
+  .cel { fill: var(--verde-tinta); fill-opacity: calc(.07 + var(--p) * .5); }
+  .alvo { fill: none; stroke: var(--verde-tinta); stroke-width: 3.5; opacity: 0; animation: alvo 9s infinite; }
+  .eixo { font: 500 17px var(--fonte); fill: var(--verde-tinta); text-anchor: middle; opacity: .65; }
+  .jogo { fill: var(--verde-tinta); opacity: 0; transform-box: fill-box; animation: cai 9s infinite; animation-delay: var(--t); }
+  .papel { fill: var(--papel); }
+  .rot { font: 500 20px var(--fonte); fill: var(--suave); }
+  .placar { font: 650 66px var(--fonte); letter-spacing: -.03em; fill: var(--tinta); }
+  .palpite { filter: drop-shadow(0 10px 22px rgb(0 0 0 / .07)); }
+  .girando .placar { opacity: 0; fill: var(--suave); animation-duration: 9s; animation-timing-function: step-end; animation-iteration-count: infinite; animation-delay: var(--ini, 0s); }
+  .girando .rot { animation: some 9s step-end infinite; animation-delay: var(--ini, 0s); }
+  .certo { transform-box: fill-box; transform-origin: 0 50%; animation: certo 9s infinite; animation-delay: var(--ini, 0s); }
+  .cheio { fill: var(--tinta); }
+  .risco { stroke: var(--tinta); stroke-width: 2.2; fill: none; }
+  .bola { animation: bola 9s infinite; }
+  .bola circle { stroke: var(--tinta); stroke-width: 2.6; }
+  .jogo, .alvo, .bola { animation-delay: calc(var(--t, 0s) + var(--ini, 0s)); }
+  @keyframes cai { 0% { opacity: 0; transform: translateY(-46px); animation-timing-function: cubic-bezier(.4,0,.7,1); } 4% { opacity: .9; transform: none; } 5.5% { transform: translateY(-5px); } 7%, 52% { opacity: .9; transform: none; } 58%, 100% { opacity: 0; transform: none; } }
+  @keyframes alvo { 0%, 42% { opacity: 0; } 46%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+  @keyframes some { 0% { opacity: 1; } 42% { opacity: 0; } 98% { opacity: 1; } }
+  @keyframes certo { 0%, 42% { opacity: 0; transform: scale(.92); animation-timing-function: cubic-bezier(.2,1.5,.4,1); } 46%, 96% { opacity: 1; transform: none; } 98%, 100% { opacity: 0; transform: none; } }
+  @keyframes bola {
+    0%, 48% { transform: translate(830px, 90px) rotate(0); animation-timing-function: cubic-bezier(.4,0,.9,.6); }
+    54% { transform: translate(694px, 115px) rotate(-120deg); animation-timing-function: cubic-bezier(.1,.5,.5,1); }
+    58% { transform: translate(664px, 62px) rotate(-190deg); animation-timing-function: cubic-bezier(.5,0,.9,.5); }
+    62%, 91% { transform: translate(640px, 115px) rotate(-250deg); } 97%, 100% { transform: translate(640px, -40px) rotate(-250deg); }
+  }
+</style>

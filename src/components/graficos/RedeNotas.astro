@@ -1,0 +1,27 @@
+---
+import Grafico from './Grafico.astro';
+const d = [['Redação', 582, 793, 36], ['Matemática', 526, 667, 27], ['Ciências da Natureza', 475, 566, 19], ['Ciências Humanas', 505, 594, 18], ['Linguagens', 520, 581, 12]].map(([n, a, b, p]) => ({ n: String(n), a: Number(a), b: Number(b), p: Number(p) }));
+const x = (v: number) => 190 + (v - 450) * 1.13;
+---
+<Grafico tipo="notas" titulo="Nota média em cada prova">
+  <p class="legenda"><span class="s1">Rede pública</span><span class="s2">Rede privada</span></p>
+  <svg viewBox="0 0 640 296" class="plano" role="img" aria-label="Em todas as provas a rede privada tem média maior. A distância vai de 12 por cento em Linguagens a 36 por cento em Redação.">
+    {[500, 600, 700, 800].map((v) => <><line class="grade" x1={x(v)} x2={x(v)} y1="8" y2="262" /><text class="eixo meio" x={x(v)} y="286">{v}</text></>)}
+    {d.map((l, i) => {
+      const y = 34 + i * 50;
+      return (
+        <g class="halter" style={`--i:${i};--w:${x(l.b) - x(l.a)}px`} tabindex="0" data-dica={`+${l.p}%|${l.n}. Pública ${l.a}, privada ${l.b}`}>
+          <rect class="toque" x="0" y={y - 24} width="640" height="48" />
+          <text class="rotulo" x="0" y={y + 5}>{l.n}</text>
+          <line class="ponte" x1={x(l.a)} x2={x(l.b)} y1={y} y2={y} />
+          <circle class="s1" cx={x(l.a)} cy={y} r="7" /><circle class="s2" cx={x(l.b)} cy={y} r="7" />
+          <text class="valor" x={x(l.b) + 16} y={y + 5}>+{l.p}%</text>
+        </g>
+      );
+    })}
+  </svg>
+  <details class="tabela"><summary>Ver os números</summary>
+    <table><thead><tr><th>Prova</th><th>Pública</th><th>Privada</th><th>Diferença</th></tr></thead>
+    <tbody>{d.map((l) => <tr><td>{l.n}</td><td>{l.a}</td><td>{l.b}</td><td>+{l.p}%</td></tr>)}<tr><td><strong>Média total</strong></td><td>522</td><td>640</td><td>+22,7%</td></tr></tbody></table>
+  </details>
+</Grafico>

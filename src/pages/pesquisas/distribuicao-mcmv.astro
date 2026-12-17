@@ -1,6 +1,8 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import ImageGallery from "../../components/ImageGallery.astro";
+import Tags from "../../components/Tags.astro";
+import Capa from "../../components/Capa.astro";
 import ArticleHeader from "../../components/ArticleHeader.astro";
 import MethodologySection from "../../components/MethodologySection.astro";
 import { getEntry, render } from 'astro:content';
@@ -71,16 +73,23 @@ const metodologia = [
 ---
 
 <Layout title={titulo} description={entry.data.descricao} jsonLd={articleSchema}>
-  <article class="max-w-4xl mx-auto px-4 md:px-6 py-6 md:py-12 animate-fade-in">
-    <ArticleHeader title={titulo} subtitle={subtitulo} tags={tags} date={data} transitionName={`pesquisa-titulo-${entry.id}`} />
+  <article class="estreita">
+    <ArticleHeader title={titulo} subtitle={subtitulo} />
+    <div class="corpo">
+    <Capa id={entry.id} />
+    <div class="ficha">
+      <Tags tags={tags} />
+      <span>{data}</span>
+    </div>
 
     <ImageGallery>
-      <div class="prose-custom max-w-none">
+      <div class="prose-custom">
         <Content />
       </div>
     </ImageGallery>
 
     <MethodologySection items={metodologia} />
+    </div>
   </article>
 </Layout>
 

@@ -1,0 +1,35 @@
+---
+import Corda from './Corda.astro';
+---
+<div class="vida">
+  <div>
+    <div class="caixa">
+      <button type="button" class="pao" aria-label="Assar o pão">
+        <svg viewBox="0 0 200 150" aria-hidden="true">
+          <g class="vapor"><path d="M82 34c-8-8 8-14 0-26" /><path d="M118 34c-8-8 8-14 0-26" /></g>
+          <g class="massa">
+            <path class="casca" d="M24 138c-12 0-16-10-14-26 5-36 44-58 90-58s85 22 90 58c2 16-2 26-14 26Z" />
+            <path class="corte" d="M62 78c9 7 12 18 10 30M98 70c9 8 12 22 10 36M134 76c8 8 10 19 8 30" />
+          </g>
+        </svg>
+      </button>
+    </div>
+    <h3>Faço pão</h3>
+    <p>Encosta nele que ele cresce.</p>
+  </div>
+  <div>
+    <div class="caixa braco">
+      <Corda nota={196} espessura={1.5} nome="sol" />
+      <Corda nota={146.8} espessura={2.2} nome="ré" />
+      <Corda nota={110} espessura={3} nome="lá" />
+      <Corda nota={82.4} espessura={4} nome="mi" />
+    </div>
+    <h3>Tento tocar baixo</h3>
+    <p>As cordas funcionam. O baixista nem tanto.</p>
+  </div>
+  <div>
+    <div class="caixa"><span data-gata="visita"></span></div>
+    <h3>Cuido da minha gata gorda</h3>
+    <p>Ela mora aqui no site. <button type="button" class="chama" data-chama-gata>Chamar a gata</button></p>
+  </div>
+</div>

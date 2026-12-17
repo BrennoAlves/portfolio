@@ -1,0 +1,15 @@
+---
+import Grafico from './Grafico.astro';
+const linhas = ['Favorito vence', 'Empate', 'Azarão vence'];
+---
+<Grafico tipo="margem" titulo="Tirando a parte da casa" nota="Jogo de exemplo, com odds de 1,50, 4,20 e 7,50.">
+  <div class="opcoes" role="group" aria-label="Como tirar a margem">
+    <button type="button" data-modo="bruta" aria-pressed="true">Como vem na odd</button>
+    <button type="button" data-modo="prop" aria-pressed="false">Dividindo pela soma</button>
+    <button type="button" data-modo="power" aria-pressed="false">Power method</button>
+  </div>
+  <div class="barras">
+    {linhas.map((l) => <div class="linha-barra"><span>{l}</span><i><b></b></i><strong></strong></div>)}
+  </div>
+  <p class="leitura" aria-live="polite"></p>
+</Grafico>

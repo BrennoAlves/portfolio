@@ -4,9 +4,8 @@ import { getImage } from "astro:assets";
 import { TITULO_SITE, DESCRICAO_SITE } from "../consts";
 import SiteChrome from "./SiteChrome.astro";
 import perfilFoto from "../assets/perfil.webp";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
-import "@fontsource/ibm-plex-mono/600.css";
+import Gata from "../components/Gata.astro";
+import "@fontsource-variable/instrument-sans";
 import "../styles/global.css";
 
 export interface Props {
@@ -22,11 +21,11 @@ const ogImage = new URL(ogImageOtimizada.src, Astro.site);
 ---
 
 <!doctype html>
-<html class="bg-base-100 text-base-content overflow-y-scroll" lang="pt-br" data-theme="nord">
+<html class="bg-base-100 text-base-content overflow-y-scroll" lang="pt-br" data-theme="dia">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#2e3440" />
+    <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -44,7 +43,7 @@ const ogImage = new URL(ogImageOtimizada.src, Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="google-site-verification" content="nyIFSFI9Pv2PK0MEmsDeAvpKgq_yo6fFx5UsRbDVA1o" />
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
     <ClientRouter />
     <script is:inline>
@@ -53,35 +52,20 @@ const ogImage = new URL(ogImageOtimizada.src, Astro.site);
         function aplicaTema() {
           try {
             var t = localStorage.getItem('tema');
-            if (t) document.documentElement.setAttribute('data-theme', t);
+            // quem já tinha escolhido escuro antes da mudança continua no escuro
+            var noite = t === 'noite' || t === 'business';
+            document.documentElement.setAttribute('data-theme', noite ? 'noite' : 'dia');
           } catch (e) {}
         }
         aplicaTema();
         document.addEventListener('astro:after-swap', aplicaTema);
       })();
     </script>
-    <style is:global>
-      /* saída mais rápida que entrada = timing assimétrico */
-      ::view-transition-old(root) {
-        animation: vtOut 150ms cubic-bezier(0.23, 1, 0.32, 1) both;
-      }
-
-      ::view-transition-new(root) {
-        animation: vtIn 250ms cubic-bezier(0.23, 1, 0.32, 1) both;
-      }
-
-      @keyframes vtOut {
-        to { opacity: 0; }
-      }
-
-      @keyframes vtIn {
-        from { opacity: 0; transform: translateY(8px); }
-      }
-    </style>
   </head>
   <body>
     <SiteChrome>
       <slot />
     </SiteChrome>
+    <Gata />
   </body>
 </html>

@@ -1,0 +1,26 @@
+---
+// o mapa da pesquisa redesenhado em pontos. o tamanho do ponto é a faixa de unidades da região,
+// lida do mapa original. uma onda sai de São Paulo e percorre o Sudeste
+import pontos from './sudeste.json';
+const E = 392, X = 196, Y = 52, SP = [0.4, 0.8];
+const aneis: { x: number; y: number; r: number; forte: boolean }[][] = Array.from({ length: 14 }, () => []);
+for (const [x, y, v] of pontos as number[][]) {
+  const d = Math.hypot(x - SP[0], y - SP[1]);
+  aneis[Math.min(13, Math.floor(d * 14))].push({ x: X + x * E, y: Y + y * E, r: 1.5 + v * 0.95, forte: v >= 3.6 });
+}
+---
+<svg viewBox="0 0 800 450" role="img" aria-label="Mapa do Sudeste feito de pontos. Os pontos maiores são as regiões que receberam mais unidades do Minha Casa, Minha Vida.">
+  <rect class="fundo" width="800" height="450" />
+  {aneis.map((a, i) => (
+    <g class="anel" style={`--i:${i}`}>
+      {a.map((p) => <circle class={p.forte ? 'forte' : ''} cx={p.x.toFixed(1)} cy={p.y.toFixed(1)} r={p.r.toFixed(1)} />)}
+    </g>
+  ))}
+</svg>
+<style>
+  .fundo { fill: var(--rosa-fundo); }
+  circle { fill: var(--rosa-tinta); fill-opacity: .62; }
+  .forte { fill-opacity: 1; }
+  .anel { transform-box: view-box; transform-origin: 353px 366px; animation: onda 7s infinite; animation-delay: calc(var(--i) * .13s + var(--ini, 0s)); }
+  @keyframes onda { 0% { opacity: .28; transform: scale(.985); } 9% { opacity: 1; transform: scale(1.022); animation-timing-function: ease-in-out; } 20%, 78% { opacity: 1; transform: none; } 100% { opacity: .28; transform: scale(.985); } }
+</style>

@@ -1,416 +1,313 @@
 @import "tailwindcss";
 
 @plugin "daisyui" {
-  themes: nord --default, business;
-}
-
-/* preserva o override de borda fina dos temas (antes no tailwind.config.mjs)
-   e unifica o sistema de radius: um raio pequeno e consistente em tudo,
-   em vez do mix pill 80px + rounded-2xl que vinha dos defaults */
-@plugin "daisyui/theme" {
-  name: "nord";
-  --border: 1px;
-  --radius-selector: 0.25rem;
-  --radius-field: 0.375rem;
-  --radius-box: 0.5rem;
+  themes: false;
 }
 
 @plugin "daisyui/theme" {
-  name: "business";
+  name: "dia";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f8f6f4;
+  --color-base-300: #e8e4df;
+  --color-base-content: #2f2b28;
+  --color-primary: #a2522b;
+  --color-primary-content: #ffffff;
+  --color-neutral: #2f2b28;
+  --color-neutral-content: #ffffff;
+  --color-error: #c4472d;
+  --color-error-content: #ffffff;
+  --radius-selector: .5rem;
+  --radius-field: .625rem;
+  --radius-box: 1rem;
   --border: 1px;
-  --radius-selector: 0.25rem;
-  --radius-field: 0.375rem;
-  --radius-box: 0.5rem;
+  --depth: 0;
+  --noise: 0;
 }
 
-@theme {
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
-/* foco visível consistente para quem navega por teclado.
-   !important só na cor: o Tailwind/daisyUI já define outline-width e
-   outline-style em várias classes com especificidade maior que a nossa
-   (ex. .btn:focus-visible), então sem isso a cor virava currentColor
-   de novo dependendo do elemento. */
-:focus-visible {
-  outline-width: 2px;
-  outline-style: solid;
-  outline-color: var(--color-primary) !important;
-  outline-offset: 2px;
-  border-radius: 2px;
+@plugin "daisyui/theme" {
+  name: "noite";
+  color-scheme: dark;
+  --color-base-100: #1b1918;
+  --color-base-200: #252220;
+  --color-base-300: #38332f;
+  --color-base-content: #ece7e1;
+  --color-primary: #eda873;
+  --color-primary-content: #1b1918;
+  --color-neutral: #ece7e1;
+  --color-neutral-content: #1b1918;
+  --color-error: #f0866b;
+  --color-error-content: #1b1918;
+  --radius-selector: .5rem;
+  --radius-field: .625rem;
+  --radius-box: 1rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
 }
 
 :root {
-  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
-  --dur-fast: 150ms;
-  --dur-base: 250ms;
-  --dur-slow: 450ms;
+  --fonte: "Instrument Sans Variable", system-ui, sans-serif;
+  --tinta: #2f2b28;
+  --suave: #756e67;
+  --papel: #ffffff;
+  --traco: #2f2b28;
+  --corda: #3d3835;
+  --linha: #e8e4df;
+  --luz: 0;
+  --sombra: 0 1px 2px rgb(47 43 40 / .04), 0 14px 34px -14px rgb(47 43 40 / .16);
+  --alerta: #d9593d;
+  /* pares de fundo e tinta, usados nas capas e nas etiquetas */
+  --azul-fundo: #e9f1f8;    --azul-tinta: #2c6699;
+  --verde-fundo: #e8f3ec;   --verde-tinta: #2d7150;
+  --amarelo-fundo: #fbf2dc; --amarelo-tinta: #96651a;
+  --rosa-fundo: #fbedef;    --rosa-tinta: #a8445c;
+  --roxo-fundo: #f1edf9;    --roxo-tinta: #6b4da0;
+  --laranja-fundo: #fceee3; --laranja-tinta: #a2522b;
+  --cinza-fundo: #f1efec;   --cinza-tinta: #615a54;
+  --mola: linear(0, .009, .035 2.1%, .141, .281 6.7%, .723 12.9%, .938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, .991, .977 51%, .974 53.8%, .975 57.1%, .997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --macio: cubic-bezier(.25, 1, .35, 1);
 }
 
-.btn {
-  border-radius: 999px;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  transition:
-    transform 160ms var(--ease-out-strong),
-    background-color var(--dur-base) var(--ease-out-strong),
-    border-color var(--dur-base) var(--ease-out-strong),
-    color var(--dur-base) var(--ease-out-strong);
+[data-theme="noite"] {
+  --tinta: #ece7e1;
+  --suave: #a69d95;
+  --papel: #2b2725;
+  --traco: #e7ddd2;
+  --corda: #cfc5bb;
+  --linha: #38332f;
+  --luz: 1;
+  --sombra: 0 1px 2px rgb(0 0 0 / .3), 0 14px 34px -14px rgb(0 0 0 / .6);
+  --alerta: #f0866b;
+  --azul-fundo: #1f2a34;    --azul-tinta: #8dbde6;
+  --verde-fundo: #1e2d26;   --verde-tinta: #84c9a4;
+  --amarelo-fundo: #32291a; --amarelo-tinta: #e6b866;
+  --rosa-fundo: #342326;    --rosa-tinta: #ec9aab;
+  --roxo-fundo: #2a2536;    --roxo-tinta: #bfa5ee;
+  --laranja-fundo: #33261d; --laranja-tinta: #eda873;
+  --cinza-fundo: #2b2826;   --cinza-tinta: #bdb4ab;
 }
 
-.btn:active {
-  transform: scale(0.97);
-}
-
-.btn-outline {
-  border-width: 1px;
-  border-color: var(--color-base-300);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .btn-outline:hover {
-    background: var(--color-base-content);
-    border-color: var(--color-base-content);
-    color: var(--color-base-100);
-  }
-}
-
-/* tags quietas: mono, hairline, sem arco-íris */
-.badge {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  height: auto;
-  padding: 0.25rem 0.55rem;
-  border-width: 1px;
-  border-color: var(--color-base-300);
-  background: transparent;
-  color: color-mix(in oklch, var(--color-base-content) 75%, transparent);
-}
-
-/* cabeçalho de seção: título + régua + contagem (o n= do rodapé, ecoado) */
-.section-head {
-  display: flex;
-  align-items: baseline;
-  gap: 1rem;
-}
-
-.section-rule {
-  flex: 1;
-  height: 1px;
-  background: var(--color-base-300);
-  align-self: center;
-}
-
-.section-n {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  opacity: 0.5;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-/* cta dos cards: link mono com seta que desliza */
-.card-cta {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5ch;
-  transition: color var(--dur-fast) ease;
-}
-
-.card-cta .cta-arrow {
-  transition: transform var(--dur-base) var(--ease-out-strong);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .card-cta:hover {
-    color: var(--color-primary);
-  }
-
-  .card-cta:hover .cta-arrow {
-    transform: translateX(4px);
-  }
-}
-
-/* linha de metadados no topo do card */
-.card-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  opacity: 0.5;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.container {
-  max-width: 64rem;
-  margin: 0 auto;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  gap: 2.25rem;
-  padding: 2rem 2.5rem;
-}
-
-@media (min-width: 768px) {
-  .container {
-    gap: 5rem;
-    padding: 4rem 2.5rem;
-  }
-}
-
-.header {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  padding-bottom: 1.25rem;
-}
-
-@media (min-width: 768px) {
-  .header {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
-    padding-bottom: 0;
-  }
-}
-
-.logo {
-  font-family: var(--font-mono);
-  font-size: 1.0625rem;
-  line-height: 1.75rem;
-}
-
-.logo .logo-path {
-  opacity: 0.45;
-}
-
-.nav {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.25rem;
-  padding-top: 0.5%;
-}
-
-.nav ul {
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-  min-height: min-content;
-}
-
-.nav li {
-  display: flex;
-  align-items: center;
-}
-
-.nav a {
-  display: flex;
-  cursor: pointer;
-  align-items: center;
-  position: relative;
-}
-
-.nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 200ms var(--ease-out-strong);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .nav a:hover::after {
-    transform: scaleX(1);
-  }
-}
-
-.nav li + li:before {
-  content: "/";
-  margin: 0 0.5rem 0 0.75rem;
-  opacity: 0.4;
-}
-
-#theme-toggle {
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 0.125rem;
-  font-size: 1rem;
-  line-height: 1;
-  color: inherit;
-  transition: transform 400ms var(--ease-out-strong);
-}
-
-[data-theme="business"] #theme-toggle {
-  transform: rotate(180deg);
-}
-
-/* spotlight que segue o cursor nos cards */
-@media (hover: hover) and (pointer: fine) {
-  :root .card {
+@layer base {
+  html { overflow-x: clip; }
+  body {
     position: relative;
+    min-height: 100vh;
+    overflow-x: clip;
+    font: 400 1.0625rem/1.65 var(--fonte);
+    -webkit-font-smoothing: antialiased;
   }
-
-  :root .card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: radial-gradient(
-      320px circle at var(--mx, 50%) var(--my, 50%),
-      color-mix(in oklch, var(--color-primary) 14%, transparent),
-      transparent 65%
-    );
-    opacity: 0;
-    transition: opacity 300ms ease;
-    pointer-events: none;
+  h1, h2, h3 { font-weight: 650; line-height: 1.15; letter-spacing: -.022em; text-wrap: balance; }
+  main a:not([class]), .link {
+    text-decoration: underline 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    text-underline-offset: .22em;
+    transition: text-decoration-color .2s;
   }
-
-  :root .card:hover::after {
-    opacity: 1;
-  }
+  main a:not([class]):hover, .link:hover { text-decoration-color: currentColor; }
+  button { cursor: pointer; }
 }
 
-/* troca de tema: reveal circular a partir do botão */
-html.theme-switching::view-transition-old(root) {
-  animation: none;
-}
+:focus-visible { outline: 2px solid var(--color-primary) !important; outline-offset: 3px; border-radius: 6px; }
 
-html.theme-switching::view-transition-new(root) {
-  animation: themeReveal 500ms var(--ease-out-strong) both;
-  clip-path: circle(0px at var(--reveal-x, 50%) var(--reveal-y, 0%));
-}
+.folha { width: min(960px, 100% - 3rem); margin-inline: auto; }
+.estreita { display: block; max-width: 720px; margin-inline: auto; }
 
-@keyframes themeReveal {
-  to {
-    clip-path: circle(150vmax at var(--reveal-x, 50%) var(--reveal-y, 0%));
-  }
-}
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.5rem 0; }
+.topo .nome { white-space: nowrap; font-weight: 650; letter-spacing: -.01em; }
+.topo nav { display: flex; gap: .15rem; margin-right: -.65rem; font-size: .96rem; }
+.topo nav :is(a, button) { padding: .3rem .65rem; border-radius: 8px; color: var(--suave); transition: background-color .18s, color .18s; }
+.topo nav :is(a, button):hover { background: var(--color-base-200); color: var(--tinta); }
+#som { display: grid; place-items: center; }
+#som svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#som[aria-pressed="true"] .mudo, #som[aria-pressed="false"] .onda { display: none; }
+.topo nav [aria-current] { color: var(--tinta); }
 
-/* cards entram quando aparecem no viewport (observer em src/scripts/reveal-observer.ts) */
-.js .card-animate {
-  opacity: 0;
-}
+.rodape { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; margin-top: 5rem; padding: 1.6rem 0 3rem; border-top: 1px solid var(--linha); color: var(--suave); font-size: .95rem; }
+.contatos { display: flex; gap: 1.2rem; }
+.contatos a { transition: color .18s; }
+.contatos a:hover { color: var(--tinta); }
 
-.card-animate.in-view {
-  animation: cardIn var(--dur-slow) var(--ease-out-strong) both;
-}
+/* ---- corda ---- */
+.corda { position: relative; z-index: 2; display: block; width: 100%; height: 40px; margin: -20px 0; touch-action: manipulation; }
+.corda svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.corda :is(line, path) { fill: none; stroke: var(--corda); stroke-width: var(--e); stroke-linecap: round; }
+.corda path, .corda.vibra line { visibility: hidden; }
+.corda.vibra path { visibility: visible; }
 
-.card-animate:nth-child(1) { animation-delay: 40ms; }
-.card-animate:nth-child(2) { animation-delay: 80ms; }
-.card-animate:nth-child(3) { animation-delay: 120ms; }
-.card-animate:nth-child(4) { animation-delay: 160ms; }
-.card-animate:nth-child(n+5) { animation-delay: 200ms; }
+/* ---- prateleira ---- */
+.prateleira { position: relative; }
+.chao { height: 112px; }
+[data-gata] { position: absolute; bottom: 0; left: var(--onde, 50%); width: 1px; height: 1px; pointer-events: none; }
+.abajur { position: absolute; right: 4px; bottom: 1px; z-index: 3; width: 66px; transform-origin: 50% 100%; transition: transform .5s var(--mola); }
+.abajur svg { display: block; width: 100%; height: auto; overflow: visible; }
+.abajur :is(path, circle) { fill: var(--papel); stroke: var(--traco); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; transition: fill .4s; }
+.abajur .cupula { fill: var(--laranja-fundo); }
+[data-theme="noite"] .abajur .cupula { fill: #ffd79a; filter: drop-shadow(0 0 14px #ffb85c99); }
+.puxador { transition: transform .35s var(--mola); }
+.abajur:hover .puxador { transform: translateY(3px); }
+.abajur:active .puxador { transform: translateY(11px); }
+.clarao { position: absolute; right: 37px; bottom: 80px; width: 760px; height: 760px; transform: translate(50%, 50%); border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, #ffb85c2e, #ffb85c12 45%, transparent); opacity: var(--luz); }
 
-/* reveal genérico ao rolar: <el data-reveal style="--reveal-i:N"> */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(18px);
-  transition:
-    opacity 700ms var(--ease-out-strong),
-    transform 700ms var(--ease-out-strong);
-  transition-delay: calc(var(--reveal-i, 0) * 90ms);
-}
+/* ---- gata ---- */
+#gata { position: absolute; top: 0; left: 0; z-index: 5; visibility: hidden; width: 142px; height: 98px; view-transition-name: gata; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+.gata-corpo { position: absolute; inset: 0; }
+#gata svg { position: absolute; bottom: 0; left: 0; display: block; width: 100%; height: auto; overflow: visible; }
+#gata .gata-anda { display: none; width: 114%; left: -7%; }
+#gata.andando .gata-anda { display: block; }
+#gata.andando :is(.gata-deitada, .zz) { display: none; }
+#gata.direita .gata-corpo { transform: scaleX(-1); }
+#gata.ronrona .gata-corpo { animation: treme .09s infinite alternate; }
+#gata .tra { fill: none; stroke: var(--traco); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+#gata .lar { fill: #e8995a; }
+#gata .pre { fill: #2f2b28; }
+#gata .rabo-f { fill: none; stroke: var(--traco); stroke-width: 17; stroke-linecap: round; }
+#gata .rabo { fill: none; stroke: #2f2b28; stroke-width: 10.5; stroke-linecap: round; }
+#gata .pata { fill: #fff; }
+#gata .boca { fill: none; stroke: #2f2b28; stroke-width: 2.4; stroke-linecap: round; }
+#gata .bigode { fill: none; stroke: #aaa199; stroke-width: 1.8; stroke-linecap: round; }
+#gata .olhos path { fill: none; stroke: #f1e6c8; stroke-width: 3.2; stroke-linecap: round; }
+#gata .olhos ellipse { fill: #d9d27a; }
+#gata .olhos .pup { fill: #2f2b28; }
+#gata .perna { fill: #fff; stroke: var(--traco); stroke-width: 3.5; transform-origin: var(--o) 100px; animation: passo .5s linear infinite; }
+#gata .perna.b { animation-delay: -.25s; }
+#gata .longe .perna { fill: #e6dfd8; }
+.ginga { animation: ginga .25s ease-in-out infinite alternate; }
+.ra { transform-origin: 198px 78px; animation: rabo .9s ease-in-out infinite alternate; }
+.respira { transform-origin: 110px 146px; animation: respira 3.8s ease-in-out infinite; }
+.abre, .feliz { display: none; }
+#gata.alerta:not(.ronrona) .abre, #gata.ronrona .feliz { display: block; }
+#gata:is(.alerta, .ronrona) .fecha { display: none; }
+.zz i { position: absolute; top: -8px; left: 8px; font: 600 15px var(--fonte); color: var(--suave); opacity: 0; }
+.zz i + i { top: -15px; left: -2px; font-size: 12px; }
+[data-theme="noite"] #gata:not(.ronrona) .zz i { animation: zz 3.6s infinite; }
+[data-theme="noite"] #gata .zz i + i { animation-delay: 1.2s !important; }
+@keyframes respira { 50% { transform: scale(1.01, 1.035); } }
+@keyframes treme { from { translate: -.5px 0; } to { translate: .5px .3px; } }
+@keyframes passo { 0%, 100% { transform: rotate(20deg); } 50% { transform: rotate(-20deg); } }
+@keyframes ginga { to { transform: translateY(-2.5px); } }
+@keyframes rabo { to { transform: rotate(9deg); } }
+@keyframes zz { 0% { opacity: 0; transform: none; } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(-12px, -26px); } }
 
-.js [data-reveal].in-view {
-  opacity: 1;
-  transform: none;
-}
+/* ---- home ---- */
+.cena { display: grid; grid-template-columns: 1.1fr 1fr; align-items: end; gap: 1rem; }
+.cena h1 { font-size: clamp(2.3rem, 5vw, 3.1rem); letter-spacing: -.035em; }
+.cena .fala { padding: 1.6rem 0 3rem; }
+.cena .fala p { margin-top: 1rem; }
+.palco { position: relative; height: 270px; }
+.retrato { position: absolute; bottom: -1px; left: 12px; width: 184px; height: auto; transform-origin: 50% 100%; }
+.retrato:hover { animation: danca .9s var(--mola); }
+[data-theme="noite"] .retrato { filter: drop-shadow(0 0 .8px #d9a583) drop-shadow(0 0 .8px #d9a583); }
+@keyframes danca { 30% { transform: rotate(-5deg); } }
 
-/* card plano com borda; nada de sombra flutuante de template */
-:root .card {
-  border: 1px solid var(--color-base-300);
-}
+.parte { padding: 3.6rem 0; }
+.parte > h2 { margin-bottom: 1.3rem; font-size: 1.45rem; }
 
-/* cards com vida no hover (só ponteiro fino) */
-@media (hover: hover) and (pointer: fine) {
-  :root .card {
-    transition:
-      transform 250ms var(--ease-out-strong),
-      border-color 250ms ease,
-      box-shadow 250ms ease;
-  }
+/* ---- feitos ---- */
+.feitos { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+.feito { display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: var(--color-base-100); box-shadow: 0 0 0 1px var(--linha); transition: transform .45s var(--macio), box-shadow .45s var(--macio); }
+[data-theme="noite"] .feito { background: var(--color-base-200); }
+.feito:active { transform: scale(.985); }
+.feito-texto { display: flex; flex: 1; flex-direction: column; padding: 1.15rem 1.3rem 1.3rem; }
+.feito :is(h2, h3) { font-size: 1.16rem; letter-spacing: -.015em; }
+.feito p { margin: .3rem 0 1rem; color: var(--suave); font-size: 1rem; line-height: 1.5; }
+.feito .tags { margin-top: auto; }
+@media (hover: hover) { .feito:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px var(--linha), var(--sombra); } }
+.capa { aspect-ratio: 16 / 9; overflow: hidden; }
+.capa svg { display: block; width: 100%; height: 100%; }
+.capa.parada * { animation-play-state: paused !important; }
 
-  :root .card:hover {
-    transform: translateY(-4px);
-    border-color: color-mix(in oklch, var(--color-primary) 45%, var(--color-base-300));
-    box-shadow: 0 12px 32px -16px color-mix(in oklch, var(--color-base-content) 25%, transparent);
-  }
-}
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tags li { padding: .1rem .55rem; border-radius: 6px; background: var(--f); color: var(--c); font-size: .84rem; font-weight: 500; }
+.azul { --f: var(--azul-fundo); --c: var(--azul-tinta); }
+.verde { --f: var(--verde-fundo); --c: var(--verde-tinta); }
+.rosa { --f: var(--rosa-fundo); --c: var(--rosa-tinta); }
+.roxo { --f: var(--roxo-fundo); --c: var(--roxo-tinta); }
+.laranja { --f: var(--laranja-fundo); --c: var(--laranja-tinta); }
+.cinza { --f: var(--cinza-fundo); --c: var(--cinza-tinta); }
 
-/* ícones sociais: sobem e acendem, sem o sublinhado da nav */
-.social a::after {
-  display: none;
-}
+.lista { margin: -.6rem -.8rem 0; }
+.lista li { border-radius: 12px; transition: background-color .18s; }
+.lista li:hover { background: var(--color-base-200); }
+.lista a { display: block; padding: .75rem .8rem; }
+.lista strong { font-weight: 600; }
+.lista span { display: block; color: var(--suave); font-size: 1rem; }
 
-.social a {
-  transition:
-    transform var(--dur-base) var(--ease-out-strong),
-    color var(--dur-fast) ease;
-}
+/* ---- fora do trabalho ---- */
+.vida { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+.vida h3 { margin: 1rem 0 .2rem; font-size: 1.08rem; letter-spacing: -.01em; }
+.vida p { color: var(--suave); font-size: 1rem; line-height: 1.5; }
+.caixa { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 178px; border-radius: 18px; background: var(--color-base-200); }
+.caixa [data-gata] { bottom: 30px; }
+.pao { width: 148px; margin-bottom: 26px; }
+.pao svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pao path { stroke: var(--traco); stroke-width: 4.2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.pao .casca { fill: #f0c58d; }
+[data-theme="noite"] .pao .casca { fill: #a9713c; }
+.massa { transform: scale(.86, .58); transform-origin: 100px 138px; transition: transform 1.5s cubic-bezier(.3, 1.3, .5, 1); }
+.pao:is(:hover, .cresce) .massa { transform: none; }
+.vapor { opacity: 0; transition: opacity .9s .7s; }
+.pao:is(:hover, .cresce) .vapor { opacity: .45; }
+.vapor path { animation: sobe 2.4s ease-in-out infinite alternate; }
+.vapor path + path { animation-delay: -1s; }
+@keyframes sobe { to { transform: translateY(-7px); } }
+.braco { flex-direction: column; align-items: stretch; justify-content: space-evenly; padding: 10px 0; overflow: hidden; background: linear-gradient(90deg, transparent calc(33% - 1px), var(--linha) calc(33% - 1px) 33%, transparent 33% calc(66% - 1px), var(--linha) calc(66% - 1px) 66%, transparent 66%), var(--color-base-200); }
+.braco .corda { height: 36px; margin: 0; }
+.chama { color: var(--tinta); font-weight: 500; text-decoration: underline 1px; text-underline-offset: .22em; }
 
-@media (hover: hover) and (pointer: fine) {
-  .social a:hover {
-    transform: translateY(-2px);
-    color: var(--color-primary);
-  }
-}
+/* ---- páginas internas ---- */
+.abertura { padding: 1.6rem 0 0; }
+.abertura h1 { font-size: clamp(1.9rem, 4.4vw, 2.6rem); letter-spacing: -.032em; }
+.abertura p { margin-top: .8rem; color: var(--suave); font-size: 1.12rem; line-height: 1.55; }
+.corpo { margin-top: 2.6rem; }
+.corpo > .capa { border-radius: 18px; }
+.ficha { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; margin: 1.1rem 0 2.4rem; color: var(--suave); font-size: .95rem; }
+.ficha a { margin-left: auto; }
 
-/* mesmo feedback do hover, pra quem navega até o link do card via teclado */
-:root .card:focus-within {
-  transform: translateY(-4px);
-}
+.btn { font-family: var(--fonte); font-weight: 550; transition: transform .3s var(--macio), background-color .2s; }
+.btn-outline { border-color: var(--linha); }
+.btn-outline:hover { background: var(--color-base-200); color: var(--tinta); border-color: var(--linha); }
+.btn:active { transform: scale(.97); }
 
-@keyframes cardIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+/* ---- transições ---- */
+::view-transition-old(root) { animation: sai .18s ease-out both; }
+::view-transition-new(root) { animation: entra .34s ease-out both; }
+@keyframes sai { to { opacity: 0; } }
+@keyframes entra { from { opacity: 0; } }
+::view-transition-group(*) { animation-duration: .55s; animation-timing-function: cubic-bezier(.3, 1.1, .35, 1); }
+::view-transition-group(root) { animation-timing-function: ease; }
+::view-transition-group(gata), ::view-transition-new(gata) { animation: none; }
+::view-transition-old(gata) { display: none; }
+html.trocando-luz::view-transition-old(root) { animation: none; }
+html.trocando-luz::view-transition-new(root) { animation: luz .75s cubic-bezier(.3, 0, .2, 1); }
+html.trocando-luz::view-transition-group(*) { animation-duration: .01s; }
+html.trocando-luz::view-transition-group(root) { animation-duration: .75s; }
+@keyframes luz { from { clip-path: circle(0 at var(--luz-x) var(--luz-y)); } to { clip-path: circle(150vmax at var(--luz-x) var(--luz-y)); } }
 
-@keyframes fadeOnly {
-  from { opacity: 0; }
-  to { opacity: 1; }
+@media (max-width: 760px) {
+  .folha { width: calc(100% - 2.5rem); }
+  .topo { padding: 1.1rem 0; }
+  .topo nav { font-size: .92rem; }
+  .topo nav :is(a, button) { padding: .3rem .45rem; }
+  .cena { grid-template-columns: 1fr; gap: 0; }
+  .cena .fala { padding-bottom: 1.6rem; }
+  .palco { height: 190px; }
+  .retrato { left: 0; width: 132px; }
+  [data-gata] { left: var(--onde-celular, 50%); }
+  .abajur { width: 54px; }
+  #gata { width: 116px; height: 80px; }
+  .chao { height: 100px; }
+  .feitos, .vida { grid-template-columns: 1fr; }
+  .vida { gap: 2rem; }
+  .parte { padding: 2.8rem 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* manter opacidade (comunicação), remover deslocamento */
-  .card-animate.in-view {
-    animation-name: fadeOnly;
-  }
-  .js [data-reveal] {
-    transform: none;
-  }
-  :root .card:hover,
-  :root .card:focus-within {
-    transform: none;
-  }
-  ::view-transition-old(root),
-  ::view-transition-new(root),
-  ::view-transition-group(*) {
-    animation: none;
-  }
-  .nav a::after {
-    transition: none;
-  }
-  .social a:hover,
-  .card-cta:hover .cta-arrow {
-    transform: none;
-  }
+  /* capas param num quadro que conta a história, o resto fica quieto */
+  .capa { --ini: -6s; }
+  .capa * { animation-play-state: paused !important; }
+  .respira, .gata-corpo, .zz i, .retrato, .vapor path { animation: none !important; }
+  .abajur, .puxador, .feito, .massa, .btn { transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

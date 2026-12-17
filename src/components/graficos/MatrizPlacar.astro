@@ -1,0 +1,16 @@
+---
+import Grafico from './Grafico.astro';
+---
+<Grafico tipo="matriz" titulo="Mexe nas médias e vê o placar mudar" nota="Conta feita aqui na página, com Poisson e, se ligar, a correção de Dixon-Coles com parâmetro de exemplo (−0,13).">
+  <div class="controles">
+    <label>Gols esperados do time da casa <output data-o="casa">1,6</output><input type="range" data-r="casa" min="0.2" max="3.6" step="0.1" value="1.6" /></label>
+    <label>Gols esperados do visitante <output data-o="fora">0,9</output><input type="range" data-r="fora" min="0.2" max="3.6" step="0.1" value="0.9" /></label>
+    <label class="chave"><input type="checkbox" data-r="dc" /> Ligar Dixon-Coles</label>
+  </div>
+  <div class="matriz">
+    <span class="canto">visitante ↓ casa →</span>
+    {[0, 1, 2, 3, 4, 5].map((n) => <span class="num">{n}</span>)}
+    {[0, 1, 2, 3, 4, 5].map((f) => (<><span class="num">{f}</span>{[0, 1, 2, 3, 4, 5].map((c) => <span class="casa" tabindex="0" data-c={c} data-f={f}></span>)}</>))}
+  </div>
+  <p class="leitura" aria-live="polite"></p>
+</Grafico>

@@ -1,0 +1,7 @@
+---
+interface Props { nota: number; espessura: number; nome: string; class?: string }
+const { nota, espessura, nome, class: classe = '' } = Astro.props;
+---
+<button type="button" class:list={['corda', classe]} data-nota={nota} aria-label={`Tocar a corda ${nome}`} style={`--e:${espessura}px`}>
+  <svg aria-hidden="true"><line x1="0" x2="100%" y1="50%" y2="50%"></line><path></path></svg>
+</button>

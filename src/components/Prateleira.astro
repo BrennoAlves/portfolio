@@ -1,0 +1,20 @@
+---
+// a linha onde ficam o abajur e a gata. toda página tem uma
+import Corda from './Corda.astro';
+// onde a gata deita, no computador e no celular
+interface Props { gata?: string; gataCelular?: string }
+const { gata = '68%', gataCelular = '48%' } = Astro.props;
+---
+<div class="prateleira">
+  <slot />
+  <span data-gata style={`--onde:${gata};--onde-celular:${gataCelular}`}></span>
+  <span class="clarao" aria-hidden="true"></span>
+  <button type="button" class="abajur" aria-label="Acender ou apagar o abajur" transition:name="abajur">
+    <svg viewBox="0 0 80 130" aria-hidden="true">
+      <path class="cupula" d="M25 8h30c3 0 5 1 6 4l14 40c1 4-1 6-4 6H9c-3 0-5-2-4-6l14-40c1-3 3-4 6-4Z" />
+      <path d="M40 58v60M22 122c0-4 8-6 18-6s18 2 18 6Z" />
+      <g class="puxador"><path d="M58 58v18" /><circle cx="58" cy="80" r="3.500" /></g>
+    </svg>
+  </button>
+</div>
+<Corda nota={82.4} espessura={3} nome="mi" class="corda-prateleira" />

@@ -1,0 +1,14 @@
+---
+import Bolao from './capas/Bolao.astro';
+import Cc from './capas/Cc.astro';
+import Mcmv from './capas/Mcmv.astro';
+import Enem from './capas/Enem.astro';
+interface Props { id: string }
+const { id } = Astro.props;
+---
+<div class="capa" transition:name={`capa-${id}`}>
+  {id === 'bolao' && <Bolao />}
+  {id === 'cc' && <Cc />}
+  {id === 'distribuicao-mcmv' && <Mcmv />}
+  {id === 'enem-renda-mg' && <Enem />}
+</div>

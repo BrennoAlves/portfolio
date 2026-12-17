@@ -1,0 +1,68 @@
+---
+titulo: "Renda e desempenho no ENEM em Minas Gerais"
+subtitulo: "Peguei 116 mil alunos mineiros do ENEM 2019 para ver quanto o dinheiro da família aparece na nota. Aparece bastante."
+data: "2020"
+tags: ["Educação", "Data Science", "Python"]
+imagemCapa: "./enem-assets/boxplot.png"
+descricao: "Mineração de dados do ENEM 2019 em MG revela que alunos de renda mais alta têm desempenho até 25% superior. Análise com 116 mil participantes."
+---
+import Perfil from '../../components/graficos/Perfil.astro';
+import RedeNotas from '../../components/graficos/RedeNotas.astro';
+import Escada from '../../components/graficos/Escada.astro';
+
+## A pergunta
+
+Desde 2009, quando virou a porta de entrada das universidades federais pelo SiSU, o ENEM manda no ensino médio brasileiro. Ele decide o que o professor ensina e o que o aluno estuda. São mais de 5 milhões de inscrições por ano, e o governo publica os microdados. Para quem gosta de base grande, é um parque de diversões.
+
+Fiquei com Minas, que é aqui de casa. Foram 116 mil alunos que completaram a prova de 2019, nas 853 cidades do estado, e uma pergunta simples. A renda da família faz diferença na nota?
+
+## Quem senta para fazer a prova
+
+A diferença entre escola pública e privada aparece antes de qualquer nota.
+
+<Perfil />
+
+A rede pública é 86% da amostra. O resto do retrato segue a mesma linha.
+
+| Quem é o aluno mais comum | Rede pública | Rede privada |
+|---|---|---|
+| **Gênero** | Mulher (60,7%) | Mulher (53,9%) |
+| **Idade média** | 18 anos | 17 anos |
+| **Raça ou cor** | Parda (45,5%) | Branca (68%) |
+| **Renda da família** | Até 2 mil (63%) | 4 a 10 mil (37%) |
+
+## A distância em cada prova
+
+A rede privada vai melhor em todas as provas, mas o tamanho da diferença muda bastante.
+
+<RedeNotas />
+
+Redação e matemática abrem a maior distância. São justamente as duas que cursinho treina à exaustão, com modelo de texto e lista de exercício. Linguagens, que depende mais do que se leu na vida, é onde os dois grupos ficam mais perto.
+
+## A escada da renda
+
+Aí larguei a escola de lado e olhei só para a renda da família.
+
+<Escada />
+
+Sobe em todo degrau. E tem um detalhe que o economista em mim adorou. Os dois primeiros degraus valem 8 pontos cada, o seguinte vale 6 e o último vale 3. Cada real a mais ajuda, só que ajuda mais quem tem menos. É rendimento decrescente dando as caras em uma prova de escola.
+
+O gráfico original da pesquisa mostra a turma inteira, e vale olhar com calma.
+
+![Distribuição de notas por classe social](./enem-assets/boxplot.png)
+
+*Cada caixa guarda a metade do meio da turma, e o risco dentro dela é a mediana. Os fios mostram onde está quase todo mundo, e os pontinhos são as exceções.*
+
+As caixas se sobrepõem. Tem aluno da classe E com nota melhor do que muito aluno da A. Renda não escreve a prova de ninguém, ela mexe nas chances.
+
+## O que vem junto com o dinheiro
+
+Escola boa é só uma parte do pacote. Renda também compra internet que funciona, um canto quieto para estudar, cursinho, aula particular e, o que eu acho que mais pesa, tempo. Tem muita gente que faz o ensino médio trabalhando.
+
+## Igual para todo mundo
+
+O ENEM nasceu com uma ideia bonita. Uma prova só, igual para o país inteiro, e passa quem souber mais.
+
+A prova é igual mesmo. A largada é que muda. Quando a renda decide quanto tempo e quanta ajuda cada um teve para se preparar, a nota mede conhecimento e mede um pouco do endereço também. Cota e cursinho popular existem para compensar isso, e os dados mostram que ainda tem muito para compensar.
+
+Se você curte esse tipo de mergulho em dado público, tem outra pesquisa minha, sobre [para onde foram as casas do Minha Casa, Minha Vida no Sudeste](/pesquisas/distribuicao-mcmv).

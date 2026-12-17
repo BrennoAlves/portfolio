@@ -12,12 +12,10 @@ export function showEasterEgg() {
     '   /\\_/\\     A gata gorda revisou\n' +
     '  ( -.- )    cada linha desse site.\n' +
     '   =( I )=\n\n' +
-    'Aquele trem no rodapé é um quincunx. Cada ponto cai\n' +
-    'sorteado e mesmo assim eles formam uma curva normal.\n' +
-    'Clique na chuva para soltar mais pontos. Mexa o mouse\n' +
-    'para entortar a amostra.\n\n' +
+    'As linhas do site são cordas de baixo. Dá pra tocar.\n' +
+    'Se a gata estiver dormindo, pode fazer carinho.\n\n' +
     'brenno1231@outlook.com   github.com/BrennoAlves',
-    'font-size: 18px; font-weight: 700; color: #5E81AC;',
+    'font-size: 18px; font-weight: 700; color: #a2522b;',
     'font-size: 12px; color: inherit;'
   );
 }

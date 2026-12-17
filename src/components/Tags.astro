@@ -1,0 +1,10 @@
+---
+interface Props { tags: string[] }
+const { tags } = Astro.props;
+// mesma etiqueta, sempre a mesma cor
+const cores: Record<string, string> = {
+  'Python': 'azul', 'Go': 'azul', 'Data Science': 'roxo', 'Modelagem Preditiva': 'roxo', 'Política Pública': 'rosa',
+  'Educação': 'verde', 'Estatística': 'laranja', 'Automação': 'verde', 'DevOps': 'laranja', 'Telegram': 'azul', 'Microeconomia': 'rosa',
+};
+---
+<ul class="tags">{tags.map((t) => <li class={cores[t] ?? 'cinza'}>{t}</li>)}</ul>

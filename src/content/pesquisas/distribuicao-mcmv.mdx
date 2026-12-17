@@ -1,0 +1,52 @@
+---
+titulo: "Distribuição do Minha Casa, Minha Vida no Sudeste"
+subtitulo: "Foram 3,5 milhões de unidades na região mais populosa do país. Fui ver quem recebeu, e o tamanho da cidade explica só uma parte."
+data: "2024"
+tags: ["Política Pública", "Data Science", "Python"]
+imagemCapa: "./mcmv-assets/image3.webp"
+descricao: "Análise geoespacial de 3,5 milhões de unidades do Minha Casa, Minha Vida no Sudeste e o papel do mercado imobiliário na alocação."
+---
+import MapaFaixas from '../../components/graficos/MapaFaixas.astro';
+import Municipios from '../../components/graficos/Municipios.astro';
+
+## De onde veio a curiosidade
+
+O Minha Casa, Minha Vida nasceu em 2009 para atacar o déficit habitacional. Até 2020 foram mais de 6 milhões de unidades contratadas no país, e cerca de 3,5 milhões delas ficaram no Sudeste.
+
+Eu queria saber uma coisa simples. As casas foram para onde tem mais gente, ou teve mais alguma coisa decidindo? Cruzei os dados do Ministério do Desenvolvimento Regional com os do IBGE e fui atrás.
+
+## O mapa
+
+<MapaFaixas>
+
+![Distribuição espacial das unidades habitacionais do MCMV no Sudeste (2009-2020). Quanto mais escuro, maior a concentração.](./mcmv-assets/image3.webp)
+
+</MapaFaixas>
+
+As faixas mais altas se juntam em poucos lugares, e o corredor entre São Paulo e Minas aparece bem. São municípios com economia forte e um mercado imobiliário que já andava sozinho.
+
+Faz sentido para quem constrói. Obra precisa de construtora, fornecedor, mão de obra e terreno com documento em dia. Onde isso já existe, o programa chega e anda. Onde não existe, o dinheiro está disponível e ninguém aparece para buscar.
+
+## Descontando o tamanho da cidade
+
+Comparar São Paulo capital com Borá, que tem menos de mil habitantes, não leva a lugar nenhum. Então usei uma regressão. A linha diz quantas unidades se espera de um município daquele tamanho, e a graça está em olhar quem foge dela.
+
+<Municipios />
+
+### São Paulo
+
+A população explica boa parte da história, com R² de 0,73. E as cidades médias do interior foram muito bem. Ribeirão Preto, Bauru e São José do Rio Preto estão acima da linha, enquanto São Bernardo, colada na capital, ficou abaixo. O mercado paulista sabe construir longe da capital, e o programa aproveitou.
+
+### Rio de Janeiro
+
+Troca a aba para o Rio e olha a linha do Sudeste. Quase todo mundo está embaixo dela.
+
+Os motivos são conhecidos por quem já tentou construir lá. Terra cara, documento enrolado e morro para todo lado. Repara em Paraty e Búzios, lá no fundo. São cidades que todo mundo quer visitar, e o preço do terreno sabe disso.
+
+## O que eu tiro disso
+
+O programa funcionou melhor onde o mercado já funcionava. O incômodo é que a falta de moradia costuma ser pior justamente onde ele não funciona.
+
+Dá para desenhar a política pensando nisso, com incentivo maior para região difícil ou outro modelo de produção para cidade onde construtora nenhuma quer ir. Só não dá para ignorar a conta de quem constrói, porque empreendimento que não fecha não sai do papel, e aí ninguém mora em lugar nenhum.
+
+Se quiser continuar por aqui, tem também a pesquisa sobre [renda e nota no ENEM](/pesquisas/enem-renda-mg).

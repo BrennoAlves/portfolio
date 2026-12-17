@@ -1,33 +1,25 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import PageIntro from "../components/PageIntro.astro";
-import ResearchCard from "../components/ResearchCard.astro";
-import { getCollection } from 'astro:content';
+import Prateleira from "../components/Prateleira.astro";
+import Feito from "../components/Feito.astro";
+import { feitos } from "../consts";
 
-const pesquisas = await getCollection('pesquisas');
+const itens = feitos.filter((f) => f.url.startsWith("/pesquisas"));
 ---
 
 <Layout title="Pesquisas | Brenno Alves" description="Pesquisas com dados públicos: ENEM, Minha Casa Minha Vida e políticas públicas.">
   <main>
-    <div class="flex flex-col gap-12">
-      <PageIntro
-        title="Pesquisas"
-        description="Análises com dados públicos. Python, estatística e o que dá pra entender de política pública a partir disso."
-      />
-
-      <div class="grid gap-6 sm:grid-cols-1 md:grid-cols-2">
-        {pesquisas.map((pesquisa) => (
-          <ResearchCard
-            titulo={pesquisa.data.titulo}
-            descricao={pesquisa.data.descricao}
-            tags={pesquisa.data.tags}
-            url={`/pesquisas/${pesquisa.id}`}
-            imagemCapa={pesquisa.data.imagemCapa}
-            includeDate={pesquisa.data.data}
-            ctaLabel="Ler análise"
-          />
-        ))}
+    <Prateleira>
+      <div class="abertura">
+        <h1>Pesquisas</h1>
+        <p>O governo publica muita base boa e quase ninguém abre. Eu abro, faço uma pergunta simples e vejo no que dá.</p>
       </div>
-    </div>
+      <div class="chao"></div>
+    </Prateleira>
+    <section class="parte">
+      <div class="feitos">
+        {itens.map((f) => <Feito {...f} nivel="h2" />)}
+      </div>
+    </section>
   </main>
 </Layout>

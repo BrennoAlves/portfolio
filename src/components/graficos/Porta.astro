@@ -1,0 +1,16 @@
+---
+import Grafico from './Grafico.astro';
+---
+<Grafico tipo="porta" titulo="Duas goroutines e uma porta só">
+  <div class="opcoes" role="group" aria-label="Proteção do arquivo">
+    <button type="button" data-modo="sem" aria-pressed="true">Sem mutex</button>
+    <button type="button" data-modo="com" aria-pressed="false">Com mutex</button>
+  </div>
+  <svg viewBox="0 0 640 190" class="porta" data-modo="sem" role="img" aria-label="Sem mutex, duas goroutines escrevem no state.json ao mesmo tempo e o arquivo quebra. Com mutex, uma espera a outra.">
+    <g class="arquivo"><rect x="396" y="42" width="212" height="106" rx="14" /><text class="nome" x="418" y="74">state.json</text>
+      <text class="cod ruim" x="418" y="106">{'{"disco": 7{"cpu"'}</text><text class="cod bom" x="418" y="106">{'{"disco": 71,'}</text><text class="cod bom" x="418" y="130">{' "cpu": 12}'}</text></g>
+    <path class="parede" d="M352 30v42M352 118v42" />
+    <g class="g1"><rect x="-66" y="-17" width="132" height="34" rx="17" /><text y="6">healthcheck</text></g>
+    <g class="g2"><rect x="-66" y="-17" width="132" height="34" rx="17" /><text y="6">leitura de cpu</text></g>
+  </svg>
+</Grafico>

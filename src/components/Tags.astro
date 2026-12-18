@@ -5,6 +5,7 @@ const { tags } = Astro.props;
 const cores: Record<string, string> = {
   'Python': 'azul', 'Go': 'azul', 'Data Science': 'roxo', 'Modelagem Preditiva': 'roxo', 'Política Pública': 'rosa',
   'Educação': 'verde', 'Estatística': 'laranja', 'Automação': 'verde', 'DevOps': 'laranja', 'Telegram': 'azul', 'Microeconomia': 'rosa',
+  'Feito com IA': 'roxo', 'Scraping': 'verde', 'Utilidade pública': 'rosa', 'Swift': 'azul', 'macOS': 'cinza', 'Agentes': 'roxo', 'Economia': 'laranja',
 };
 ---
 <ul class="tags">{tags.map((t) => <li class={cores[t] ?? 'cinza'}>{t}</li>)}</ul>

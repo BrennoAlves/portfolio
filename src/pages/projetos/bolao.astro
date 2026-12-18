@@ -71,7 +71,7 @@ const stack = [
     <div class="ficha">
       <Tags tags={tags} />
       <span>{data}</span>
-      <a href={repo} target="_blank" rel="noopener noreferrer">Código no GitHub</a>
+      {repo && <a href={repo} target="_blank" rel="noopener noreferrer">Código no GitHub</a>}
     </div>
 
     <ImageGallery>

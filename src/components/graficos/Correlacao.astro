@@ -1,0 +1,21 @@
+---
+import Grafico from './Grafico.astro';
+const d = [['IFDM geral', 0.49], ['IFDM Educação', 0.47], ['IFDM Emprego e Renda', 0.37], ['IFDM Saúde', 0.32], ['IDEB', -0.12]].map(([n, v]) => ({ n: String(n), v: Number(v) }));
+const Z = 300, E = 520;
+---
+<Grafico tipo="correlacao" titulo="Quanto cada índice anda junto com a nota do ENEM" nota="Correlação entre a média do município no ENEM 2019 e cada índice, de −1 a 1.">
+  <svg viewBox="0 0 640 250" class="plano" role="img" aria-label="O IFDM geral tem correlação de 0,49 com a nota, o de Educação 0,47, o de Emprego e Renda 0,37, o de Saúde 0,32 e o IDEB menos 0,12.">
+    <line class="grade" x1={Z} x2={Z} y1="6" y2="230" />
+    {d.map((l, i) => {
+      const y = 30 + i * 44, w = Math.abs(l.v) * E, neg = l.v < 0;
+      return (
+        <g class="barra-h" style={`--i:${i}`} tabindex="0" data-dica={`${l.v.toFixed(2).replace('.', ',')}|${l.n}`}>
+          <rect class="toque" x="0" y={y - 22} width="640" height="44" />
+          <text class="rotulo" x="0" y={y + 5}>{l.n}</text>
+          <path class={neg ? 'neg' : 's2'} d={neg ? `M${Z} ${y - 10}h${-(w - 4)}q-4 0-4 4v12q0 4 4 4h${w - 4}z` : `M${Z} ${y - 10}h${w - 4}q4 0 4 4v12q0 4-4 4h${-(w - 4)}z`} />
+          <text class={neg ? 'valor fim' : 'valor'} x={neg ? Z - w - 10 : Z + w + 10} y={y + 5}>{l.v.toFixed(2).replace('.', ',')}</text>
+        </g>
+      );
+    })}
+  </svg>
+</Grafico>

@@ -1,0 +1,22 @@
+---
+import Grafico from './Grafico.astro';
+// coeficientes do modelo do notebook, convertidos para um décimo de índice
+const d = [['Educação', 13.5, 'firme'], ['Emprego e Renda', 4.3, 'firme'], ['Saúde', 3.0, 'firme'], ['Gini de 2000', -2.7, 'firme'], ['Gini de 2010', -1.9, 'frouxo']].map(([n, v, c]) => ({ n: String(n), v: Number(v), c: String(c) }));
+const Z = 250, E = 24;
+---
+<Grafico tipo="correlacao" titulo="Pontos no ENEM a cada 0,1 a mais no índice" nota="Regressão com 842 municípios e R² de 0,295. A barra clara é o efeito que não se sustentou no teste (p de 0,14).">
+  <svg viewBox="0 0 640 250" class="plano" role="img" aria-label="Um décimo a mais no índice de Educação vale 13,5 pontos. Emprego e Renda vale 4,3 e Saúde 3. O Gini de 2000 tira 2,7 pontos.">
+    <line class="grade" x1={Z} x2={Z} y1="6" y2="230" />
+    {d.map((l, i) => {
+      const y = 30 + i * 44, w = Math.abs(l.v) * E, neg = l.v < 0, t = `${l.v > 0 ? '+' : '−'}${Math.abs(l.v).toFixed(1).replace('.', ',')}`;
+      return (
+        <g class={`barra-h ${l.c}`} style={`--i:${i}`} tabindex="0" data-dica={`${t} pontos|${l.n}${l.c === 'frouxo' ? ', sem significância' : ''}`}>
+          <rect class="toque" x="0" y={y - 22} width="640" height="44" />
+          <text class="rotulo" x="0" y={y + 5}>{l.n}</text>
+          <path class={neg ? 'neg' : 's2'} d={neg ? `M${Z} ${y - 10}h${-(w - 4)}q-4 0-4 4v12q0 4 4 4h${w - 4}z` : `M${Z} ${y - 10}h${w - 4}q4 0 4 4v12q0 4-4 4h${-(w - 4)}z`} />
+          <text class={neg ? 'valor fim' : 'valor'} x={neg ? Z - w - 10 : Z + w + 10} y={y + 5}>{t}</text>
+        </g>
+      );
+    })}
+  </svg>
+</Grafico>

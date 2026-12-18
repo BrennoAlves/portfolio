@@ -136,6 +136,29 @@ const tipos: Record<string, (fig: HTMLElement) => void> = {
     opcoes(fig, (b) => { critico = b.dataset.critico === '1'; nome = b.textContent ?? ''; conta(); });
   },
 
+  troca(fig) {
+    opcoes(fig, (b) => { fig.dataset.modo = b.dataset.modo; });
+  },
+
+  frases(fig) {
+    const alvo = fig.querySelector<HTMLElement>('.ilha-pink strong')!;
+    let lista: string[] = [], i = 0, relogio = 0;
+    const mostra = () => {
+      alvo.textContent = lista[i % lista.length];
+      alvo.classList.remove('troca');
+      void alvo.offsetWidth;
+      alvo.classList.add('troca');
+      i++;
+    };
+    opcoes(fig, (b) => {
+      lista = (b.dataset.frases ?? '').split('|');
+      i = 0;
+      clearInterval(relogio);
+      mostra();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) relogio = window.setInterval(() => { if (fig.isConnected) mostra(); else clearInterval(relogio); }, 2200);
+    });
+  },
+
   porta(fig) {
     opcoes(fig, (b) => { fig.querySelector<SVGElement>('.porta')!.dataset.modo = b.dataset.modo; });
   },

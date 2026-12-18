@@ -1,0 +1,41 @@
+---
+// a ilha do Pink no topo da tela, com as frases que o app mostra de verdade enquanto trabalha
+const frases = ['Farejando o cofre...', 'Esfregando as patinhas...', 'Consultando o conselho do mal...', 'Mais um segredo no cofre.'];
+const css = frases.map((_, i) => `@keyframes pk${i}{0%,${i * 25}%{opacity:0;transform:translateY(8px)}${i * 25 + 3}%,${i * 25 + 22}%{opacity:1;transform:none}${i * 25 + 25}%,100%{opacity:0;transform:translateY(-8px)}}`).join('');
+---
+<svg viewBox="0 0 800 450" role="img" aria-label="Uma ilha preta no topo da tela com um ratinho branco e frases como esfregando as patinhas e mais um segredo no cofre.">
+  <style is:inline set:html={css}></style>
+  <rect class="fundo" width="800" height="450" />
+  <g class="tela"><rect x="70" y="150" width="660" height="330" rx="26" /><rect class="barra" x="70" y="150" width="660" height="44" rx="26" /><circle cx="104" cy="172" r="6" /><circle cx="126" cy="172" r="6" /><circle cx="148" cy="172" r="6" />
+    {[0, 1, 2, 3].map((i) => <rect class="linha" x="120" y={232 + i * 38} width={[420, 520, 360, 470][i]} height="14" rx="7" />)}</g>
+  <g class="ilha">
+    <rect x="150" y="56" width="500" height="92" rx="46" />
+    <g class="rato" transform="translate(212 104)">
+      <path class="rabo" d="M-22 14c-20 4-26-14-12-18" />
+      <ellipse class="pelo" cx="-2" cy="6" rx="24" ry="19" /><circle class="pelo" cx="18" cy="-10" r="15" />
+      <circle class="orelha" cx="8" cy="-24" r="9" /><circle class="orelha" cx="26" cy="-25" r="9" />
+      <circle class="olho" cx="22" cy="-11" r="2.600" /><circle class="nariz" cx="33" cy="-6" r="3" />
+      <g class="patas"><path d="M10 6h13M10 13h13" /></g>
+    </g>
+    {frases.map((f, i) => <text class="frase" style={`animation-name:pk${i}`} x="262" y="111">{f}</text>)}
+  </g>
+</svg>
+<style>
+  .fundo { fill: var(--rosa-fundo); }
+  .tela > rect:first-child { fill: var(--papel); }
+  .tela .barra { fill: var(--color-base-200); }
+  .tela circle { fill: var(--linha); }
+  .tela .linha { fill: var(--color-base-200); }
+  .tela { filter: drop-shadow(0 12px 26px rgb(0 0 0 / .07)); }
+  .ilha > rect { fill: #17120f; }
+  .ilha { transform-box: fill-box; transform-origin: 50% 0; animation: ilha 12s infinite; animation-delay: var(--ini, 0s); }
+  .pelo { fill: #fff; } .orelha { fill: #f3b8c8; } .olho { fill: #17120f; } .nariz { fill: #e8799a; }
+  .rabo { fill: none; stroke: #f3b8c8; stroke-width: 4; stroke-linecap: round; }
+  .patas path { stroke: #f3b8c8; stroke-width: 4; stroke-linecap: round; animation: esfrega .5s ease-in-out infinite alternate; }
+  .patas path + path { animation-direction: alternate-reverse; }
+  .rato { animation: cabeca 3s ease-in-out infinite; }
+  .frase { font: 600 25px var(--fonte); fill: #fff; opacity: 0; animation-duration: 12s; animation-iteration-count: infinite; animation-delay: var(--ini, 0s); }
+  @keyframes ilha { 0%, 2% { transform: scale(.5, .7); opacity: 0; animation-timing-function: cubic-bezier(.2,1.4,.4,1); } 6%, 96% { transform: none; opacity: 1; } 100% { transform: scale(.5, .7); opacity: 0; } }
+  @keyframes esfrega { to { transform: translateX(5px); } }
+  @keyframes cabeca { 50% { translate: 0 -2px; } }
+</style>

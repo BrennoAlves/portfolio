@@ -19,7 +19,7 @@ const itens = feitos.filter((f) => f.url.startsWith("/projetos"));
     </Prateleira>
     <section class="parte">
       <div class="feitos">
-        {itens.map((f) => <Feito {...f} nivel="h2" />)}
+        {itens.map(({ home: _, ...f }) => <Feito {...f} nivel="h2" />)}
       </div>
     </section>
     <Corda nota={110} espessura={2.2} nome="lá" />

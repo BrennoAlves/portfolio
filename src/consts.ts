@@ -30,7 +30,14 @@ export const projetos: Record<string, Projeto> = {
 };
 
 // o que tem artigo aqui no site, com a frase que aparece embaixo da capa
-export const feitos = [
+export const feitos: { id: string; url: string; titulo: string; frase: string; tags: string[]; home?: boolean }[] = [
+  {
+    id: "usebusao",
+    url: "/projetos/usebusao",
+    titulo: "usebusao.com",
+    frase: "Os horários de ônibus de São João del-Rei em um lugar só. Meu primeiro projeto feito inteiro com IA.",
+    tags: ["Feito com IA", "Scraping", "Utilidade pública"]
+  },
   {
     id: "bolao",
     url: "/projetos/bolao",
@@ -46,6 +53,13 @@ export const feitos = [
     tags: ["Go", "DevOps", "Telegram"]
   },
   {
+    id: "pink",
+    url: "/projetos/pink",
+    titulo: "Pink",
+    frase: "Um rato na barra de menu do Mac que anota o que eu esqueço e alimenta a memória dos meus agentes.",
+    tags: ["Swift", "macOS", "Agentes"]
+  },
+  {
     id: "enem-renda-mg",
     url: "/pesquisas/enem-renda-mg",
     titulo: "Renda e nota no ENEM",
@@ -58,5 +72,13 @@ export const feitos = [
     titulo: "Minha Casa, Minha Vida no Sudeste",
     frase: "Para onde foram 3,5 milhões de unidades, e por que Paraty quase não viu nenhuma.",
     tags: ["Política Pública", "Data Science", "Python"]
+  },
+  {
+    id: "educa-mg",
+    url: "/pesquisas/educa-mg",
+    titulo: "Minha primeira regressão",
+    frase: "Meu primeiro projeto de pesquisa, de 2020. Reli o notebook seis anos depois, com erro de digitação e tudo.",
+    tags: ["Educação", "Economia", "Python"],
+    home: false
   }
 ];

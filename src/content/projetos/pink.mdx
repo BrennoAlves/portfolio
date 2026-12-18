@@ -1,0 +1,89 @@
+---
+titulo: "Pink, um rato na barra de menu que alimenta meus agentes"
+subtitulo: "Meus agentes de IA trabalham bem quando sabem das coisas, e quem sabe das coisas sou eu. Fiz um companheiro para tirar isso da minha cabeça sem dar trabalho."
+data: "2026"
+tags: ["Swift", "macOS", "Agentes"]
+repo: "https://github.com/BrennoAlves/pink-app"
+descricao: "Pink é um app nativo de Mac que captura notas, voz e reuniões e grava na memória compartilhada dos agentes de IA do Brenno, sempre com revisão antes de salvar."
+---
+import FrasesPink from '../../components/graficos/FrasesPink.astro';
+
+## O gargalo sou eu
+
+Eu uso agentes de IA para bastante coisa no trabalho. Eles são bons, mas têm um defeito sério. Não estavam na reunião.
+
+Para resolver isso eu mantenho o que chamo de cérebro. É uma pasta de notas em que cada pessoa, cada empresa e cada pendência tem a sua, e todos os agentes leem dali. Quando o cérebro está em dia, o agente sabe quem é quem, o que ficou combinado e o que está atrasado.
+
+O problema é quem coloca as coisas lá dentro. Sou eu, e eu esqueço. A conversa acaba, eu abro outra aba, e o combinado some. Os agentes eram tão bons quanto a minha disciplina de anotar, o que é uma péssima notícia para eles.
+
+O Pink é a minha tentativa de resolver isso com preguiça. Ele mora na barra de menu do Mac e fica esperando eu ter alguma coisa para contar.
+
+## Pink e o Cérebro
+
+O nome vem do desenho. Se a memória é o Cérebro, o ajudante só podia ser o Pink. Ele é um ratinho branco que aparece em uma ilha no topo da tela enquanto trabalha, e fala igual a um capanga de vilão.
+
+<FrasesPink />
+
+Isso não serve para nada, tecnicamente. Mas eu passo o dia olhando para barra de progresso, e descobri que espero com mais paciência quando o programa avisa que está "seguindo o rastro de queijo".
+
+## O que ele faz
+
+Na barra de menu fica a silhueta dele e um número, que são as pendências que estão comigo. É a minha consciência com contador.
+
+Para reunião tem um gravador com cara de walkie-talkie, com antena, luzinha e um bloquinho preso embaixo. Ele grava, manda o áudio para transcrever e monta a ata, com o que foi decidido e quem ficou de fazer o quê. Se eu só quero registrar uma coisa rápida, seguro um atalho e falo.
+
+O Pink já fez mais do que isso. Teve conversa, teve barra de comando com oito modos, teve mascote passeando na tela. Eu cortei quase tudo quando percebi que usava duas coisas e que o resto só deixava o app pesado.
+
+## Nada entra sem eu olhar
+
+A regra mais importante do Pink é uma trava.
+
+<div class="diagrama">
+<svg viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="O que eu falo ou escrevo vira uma sugestão da IA, passa pela minha revisão e só então é gravado no cérebro.">
+  <defs>
+    <marker id="seta-pink" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="var(--color-base-content)" opacity="0.5" />
+    </marker>
+  </defs>
+  <rect x="10" y="40" width="160" height="70" rx="12" fill="var(--color-base-100)" stroke="var(--color-base-300)" />
+  <text x="90" y="72" text-anchor="middle" font-size="15" font-weight="600" fill="var(--color-base-content)">Eu falo</text>
+  <text x="90" y="92" text-anchor="middle" font-size="11" fill="var(--color-base-content)" opacity="0.6">texto, voz ou reunião</text>
+  <path d="M170,75 L206,75" stroke="var(--color-base-content)" stroke-opacity="0.35" stroke-width="2" fill="none" marker-end="url(#seta-pink)" />
+  <rect x="208" y="40" width="160" height="70" rx="12" fill="var(--color-base-100)" stroke="var(--color-base-300)" />
+  <text x="288" y="72" text-anchor="middle" font-size="15" font-weight="600" fill="var(--color-base-content)">A IA sugere</text>
+  <text x="288" y="92" text-anchor="middle" font-size="11" fill="var(--color-base-content)" opacity="0.6">fatos e pendências</text>
+  <path d="M368,75 L404,75" stroke="var(--color-base-content)" stroke-opacity="0.35" stroke-width="2" fill="none" marker-end="url(#seta-pink)" />
+  <rect x="406" y="40" width="160" height="70" rx="12" fill="var(--color-base-100)" stroke="var(--color-base-content)" stroke-width="2" />
+  <text x="486" y="72" text-anchor="middle" font-size="15" font-weight="600" fill="var(--color-base-content)">Eu reviso</text>
+  <text x="486" y="92" text-anchor="middle" font-size="11" fill="var(--color-base-content)" opacity="0.6">marco o que vale</text>
+  <path d="M566,75 L602,75" stroke="var(--color-base-content)" stroke-opacity="0.35" stroke-width="2" fill="none" marker-end="url(#seta-pink)" />
+  <rect x="604" y="40" width="146" height="70" rx="12" fill="var(--color-primary)" />
+  <text x="677" y="72" text-anchor="middle" font-size="15" font-weight="600" fill="var(--color-primary-content)">Cérebro</text>
+  <text x="677" y="92" text-anchor="middle" font-size="11" fill="var(--color-primary-content)" opacity="0.85">só o que eu marquei</text>
+</svg>
+</div>
+
+A IA lê o cérebro, mas não escreve nele. Ela sugere, eu marco o que está certo e aperto o botão. Só então o app grava.
+
+Parece burocracia para um app que nasceu da preguiça, mas memória errada é pior do que memória vazia. Se o Pink anotar que eu prometi uma coisa que eu não prometi, amanhã tem um agente me cobrando com toda a educação. Ele também não manda mensagem para ninguém. No máximo deixa um rascunho copiado, e quem cola sou eu.
+
+## Como foi feito
+
+É um app nativo de Mac, em Swift. Como nos outros projetos, eu dirigi e a IA escreveu. São umas 6 mil linhas, começadas no fim de novembro de 2026.
+
+O truque que mais gostei é que o Pink não tem IA própria. Ele usa o Claude Code que já está instalado e logado na minha máquina, em modo silencioso, e empresta dele o acesso ao cérebro, só para leitura. É um programa pequeno pendurado em um maior.
+
+Antes de abrir o código eu troquei todos os nomes dos testes por gente inventada. A turma com quem eu trabalho não pediu para ir parar no meu GitHub.
+
+## Para quem gosta de abrir o capô
+
+- **[A trava de só leitura](https://github.com/BrennoAlves/pink-app/blob/main/Sources/Pink/IA.swift).** Na chamada à IA, as ferramentas de consulta ao cérebro entram na lista do que pode e as de escrita entram na lista do que não pode. A trava mora na chamada. Se o modelo resolver ignorar as instruções, continua sem conseguir gravar.
+- **[Um caminho só de escrita](https://github.com/BrennoAlves/pink-app/blob/main/Sources/Pink/Cerebro.swift).** Tudo que entra na memória passa por um arquivo, sempre a partir de um botão que eu apertei.
+- **[Testes sem gastar IA](https://github.com/BrennoAlves/pink-app/blob/main/Tests/PinkTests/Adaptadores.swift).** Os testes usam respostas gravadas no lugar do modelo e um cofre de mentira. Rodam em segundos, sem rede.
+- **[O rato é código](https://github.com/BrennoAlves/pink-app/blob/main/Sources/Pink/PinkDesenho.swift).** Ele é desenhado forma por forma, para poder mexer cabeça, olho, rabo e patinhas.
+
+Fica o aviso de que é um app pessoal. Ele depende do meu cérebro e de um servidor de transcrição que não vêm junto, então serve mais para ler do que para instalar.
+
+## O que falta
+
+O Pink ainda depende de eu lembrar de chamar ele, o que traz o problema de volta para o começo. Um rato que me lembrasse de alimentar o rato seria o ideal, mas aí já é o enredo do desenho.

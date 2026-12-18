@@ -1,0 +1,16 @@
+---
+import Grafico from './Grafico.astro';
+const fases = [
+  ['Procurando', 'Farejando o cofre...|Revirando gavetas alheias...|Interrogando as notas...|Seguindo o rastro de queijo...'],
+  ['Pensando', 'Tramando...|Esfregando as patinhas...|Calculando o próximo golpe...|Consultando o conselho do mal...'],
+  ['Transcrevendo', 'Decifrando seus resmungos...|Traduzindo áudio de WhatsApp...|Ouvindo de novo, pra ter certeza...'],
+  ['Gravando reunião', 'Tô ouvindo tudo. Hehehe.|Gravando provas...|Anotando quem prometeu o quê...|Isso vai ser usado contra eles...'],
+  ['Terminou', 'Guardado. Nunca mais esqueço.|Muahaha, feito.|Mais um segredo no cofre.'],
+];
+---
+<Grafico tipo="frases" titulo="O que o Pink diz enquanto trabalha" nota="As frases são as do app, sem tirar nem pôr.">
+  <div class="opcoes" role="group" aria-label="O que ele está fazendo">
+    {fases.map(([n, f], i) => <button type="button" data-frases={f} aria-pressed={i === 1 ? 'true' : 'false'}>{n}</button>)}
+  </div>
+  <div class="ilha-pink" aria-live="polite"><span class="rato-pink" aria-hidden="true"></span><strong></strong></div>
+</Grafico>

@@ -1,0 +1,70 @@
+---
+titulo: "O que acompanha a nota do ENEM nas cidades de Minas"
+subtitulo: "Meu primeiro projeto na aula de Métodos de Pesquisa, em 2020. Abri o notebook de novo seis anos depois e fui lendo com carinho e um pouco de vergonha."
+data: "2020"
+tags: ["Educação", "Economia", "Python"]
+imagemCapa: "./educa-assets/correlacao.webp"
+descricao: "Cruzamento da nota média do ENEM 2019 nos 853 municípios de Minas Gerais com IFDM, IDEB e Gini. O desenvolvimento do município explica cerca de 30% da nota."
+---
+import Correlacao from '../../components/graficos/Correlacao.astro';
+import Coeficientes from '../../components/graficos/Coeficientes.astro';
+
+## O primeiro
+
+Esse foi o meu primeiro projeto na aula de Métodos de Pesquisa, em novembro de 2020. Antes dele eu sabia mexer em planilha e achava que sabia programar.
+
+Abri o notebook de novo esses dias e foi como achar um caderno antigo. Está tudo lá. O arquivo de dados se chama `mg.csv`. Tem um comentário escrito "modedelo 2" que ninguém nunca corrigiu. Em outro eu aviso, com toda a seriedade, que multipliquei o índice por mil "para conseguir manipular mais facilmente". E o histórico tem onze commits, dos quais cinco são eu mexendo no README.
+
+Olhando hoje dá para ver um guri muito empolgado por ter descoberto que dava para fazer pergunta para uma base de dados e ela responder.
+
+## A pergunta que eu fiz
+
+Dá para adivinhar a nota do ENEM de uma cidade sabendo como ela vai em emprego, saúde e escola?
+
+Do ENEM 2019 vieram 538.896 inscrições em Minas. Tirei os treineiros e quem zerou alguma prova, sobraram 325.462, e fiz a média por município. Lembro de achar graça que Belo Horizonte tinha 48 mil provas e Serra da Saudade tinha 7.
+
+Do outro lado entraram três índices.
+
+- **IFDM**, da FIRJAN, que dá uma nota de 0 a 1 para o município em Emprego e Renda, Educação e Saúde
+- **IDEB**, o índice oficial da educação básica
+- **Gini**, que mede a desigualdade de renda, nos censos de 2000 e 2010
+
+## O primeiro mapa de calor a gente nunca esquece
+
+<Correlacao />
+
+Os índices da FIRJAN acompanham a nota, e o de Educação é o mais forte dos três. Até aí, tudo como o professor esperava.
+
+A surpresa é o IDEB. O índice criado para medir a qualidade da educação básica não tem quase relação nenhuma com a nota do ENEM da cidade. O sinal é até negativo, de leve.
+
+Nos meus dados ele andava colado na taxa de aprovação, com correlação de 0,98, e um município pode aprovar todo mundo sem que isso apareça no vestibular. Na época eu olhei para aquele número, estranhei e tirei o IDEB do modelo, com um comentário avisando que a relação era nula. Hoje eu acho que ali estava a parte mais interessante do trabalho. Com 20 e poucos anos a gente quer que o gráfico dê certo.
+
+Este é o mapa de calor original, do jeito que saiu. Azul padrão, fonte padrão, tudo padrão. Eu achei lindo.
+
+![Mapa de calor com a correlação entre nota do ENEM, IFDM geral, renda, educação, saúde e IDEB](./educa-assets/correlacao.webp)
+
+## Minha primeira regressão
+
+Primeiro tentei com o IFDM geral sozinho.
+
+![Dispersão dos municípios com a reta de regressão entre nota do ENEM e IFDM geral](./educa-assets/regressao.webp)
+
+A reta explica 25% da variação. Relendo agora, reparei que coloquei a nota no eixo de baixo e o IFDM no de cima, o contrário do que o meu próprio comentário dizia. Com uma variável só o R² é o mesmo dos dois jeitos, então ninguém percebeu. Nem eu, por seis anos.
+
+Depois abri o IFDM nas três partes e juntei o Gini.
+
+<Coeficientes />
+
+Um décimo a mais no índice de Educação vale 13,5 pontos na média da cidade, o triplo do que vale o mesmo décimo em Emprego e Renda. A desigualdade de 2000 puxa a nota para baixo, e a de 2010 aponta para o mesmo lado, mas sem firmeza estatística para eu afirmar.
+
+O modelo completo explica 30% da nota. Sete décimos do que faz uma cidade ir bem ou mal no ENEM não estão em nenhum desses números, e eu entreguei o trabalho sem saber o que tinha lá. Continuo sem saber.
+
+## Quase duas da manhã
+
+O carimbo da última regressão marca 4h48 de um domingo. O notebook rodava em um servidor com outro fuso, então aqui era quase duas da manhã.
+
+Eu não lembro dessa madrugada em particular, mas lembro bem de como era. Rodar a célula, esperar, ver um número aparecer e achar aquilo a coisa mais legal do mundo. Foi nessa matéria que eu entendi que queria trabalhar com isso.
+
+Hoje eu passo mais tempo em reunião do que em notebook, e quando preciso de uma regressão peço para uma IA escrever. Fica melhor e mais rápido. Só não dá o mesmo frio na barriga de ver o primeiro R² aparecer na tela.
+
+A outra pesquisa dessa época, que olha para o aluno em vez da cidade, é a de [renda e nota no ENEM](/pesquisas/enem-renda-mg).

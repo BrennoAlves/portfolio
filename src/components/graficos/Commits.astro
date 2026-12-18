@@ -1,0 +1,20 @@
+---
+import Grafico from './Grafico.astro';
+const meses = [['jan', 54], ['fev', 67], ['mar', 9], ['abr', 0], ['mai', 5], ['jun', 37], ['jul', 31], ['ago', 10], ['set', 9], ['out', 0], ['nov', 4]].map(([m, n]) => ({ m: String(m), n: Number(n) }));
+---
+<Grafico tipo="commits" titulo="Commits por mês em 2026" nota="São 226 no total. Mais da metade saiu nas cinco primeiras semanas.">
+  <svg viewBox="0 0 640 260" class="plano" role="img" aria-label="Janeiro teve 54 commits e fevereiro 67. Depois o ritmo cai, com uma segunda leva em junho e julho.">
+    <line class="grade" x1="20" x2="620" y1="206" y2="206" />
+    {meses.map((k, i) => {
+      const x = 48 + i * 54.5, h = k.n * 2.5;
+      return (
+        <g class="degrau" style={`--i:${i}`} tabindex="0" data-dica={`${k.n} commits|${k.m} de 2026`}>
+          <rect class="toque" x={x - 27} y="0" width="54" height="250" />
+          {k.n ? <path class="s2" d={`M${x - 11} 206v${-(h - 4)}q0-4 4-4h14q4 0 4 4v${h - 4}z`} /> : null}
+          {k.n >= 30 ? <text class="valor meio" x={x} y={196 - h}>{k.n}</text> : null}
+          <text class="eixo meio" x={x} y="232">{k.m}</text>
+        </g>
+      );
+    })}
+  </svg>
+</Grafico>

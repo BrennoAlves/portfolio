@@ -1,0 +1,65 @@
+---
+titulo: "usebusao.com, os horários de ônibus de São João del-Rei em um lugar só"
+subtitulo: "Meu primeiro projeto feito inteiro com IA. Eu queria saber se dava para tirar um produto do zero rápido, e preferi testar com uma coisa que alguém fosse usar."
+data: "2026"
+tags: ["Feito com IA", "Scraping", "Utilidade pública"]
+descricao: "usebusao.com reúne os horários de ônibus de quatro viações de São João del-Rei, com coleta diária e aviso de mudança. Foi o primeiro projeto do Brenno feito inteiro com IA."
+site: "https://usebusao.com"
+repo: "https://github.com/BrennoAlves/usebusao.com"
+---
+import Commits from '../../components/graficos/Commits.astro';
+import Mudancas from '../../components/graficos/Mudancas.astro';
+
+## O teste
+
+No começo de 2026 eu queria tirar uma dúvida. Dava para fazer um produto inteiro, do zero, só dirigindo uma IA? Sem eu digitar o código, sem equipe, e rápido.
+
+O caminho óbvio para esse teste era um SaaS genérico, daqueles com tela de login, plano mensal e nenhum cliente. Eu ia aprender a mesma coisa e no fim teria mais um painel que ninguém abre. Preferi gastar o experimento em algo que servisse para alguém.
+
+Quem pega ônibus em São João del-Rei conhece o problema. São quatro viações, cada uma publica o horário no seu site e do seu jeito, e três delas publicam em PDF. Descobrir a hora do próximo ônibus no celular, no ponto, com sol na tela, é um pequeno projeto de pesquisa.
+
+O usebusao.com junta tudo isso em um site só, feito para abrir no celular. Você procura a linha pelo número ou pelo nome, vê os horários separados por dia útil, sábado e domingo, e guarda as suas favoritas sem precisar criar conta.
+
+## Dois dias e três nomes
+
+O primeiro commit é de 24 de janeiro e o projeto se chamava BusTime. No mesmo dia virou HorarioBus. No dia seguinte virou usebusao.com. A parte de escolher nome a IA não acelerou em nada.
+
+<Commits />
+
+O gráfico conta a história melhor do que eu. Tem uma correria de cinco semanas, um silêncio, e depois uma segunda leva em junho, que foi quando eu voltei para arrumar o que a pressa tinha deixado para trás.
+
+## O trabalho que ninguém vê
+
+O site é a parte fácil. O trabalho de verdade é buscar os horários todo dia sem ninguém pedir.
+
+Um robô abre o site de cada viação, baixa o que achar e lê. Para as três que publicam PDF, ele precisa entender uma tabela desenhada para ser impressa e colada na parede do terminal. Cada viação desenha a sua de um jeito, e nenhuma pensou em mim quando fez.
+
+Depois vem a parte que eu mais gosto. O sistema compara o quadro novo com o de ontem e anota o que mudou.
+
+<Mudancas />
+
+Toda mudança cai em um painel para eu revisar antes de ir ao ar. Parece excesso de zelo, mas PDF lido por robô erra, e um horário errado em site de ônibus faz alguém perder a condução. Prefiro conferir.
+
+Hoje o site tem 39 rotas e 31 corredores. E quando ele cai, quem me avisa é o [cc](/projetos/cc), que eu fiz para isso.
+
+## Para quem gosta de abrir o capô
+
+O código é aberto. Deixo aqui as partes que eu mostraria primeiro.
+
+- **[Ler PDF de viação](https://github.com/BrennoAlves/usebusao.com/blob/main/app/scrapers/pdf_utils.py).** Nenhuma empresa desenha a tabela igual à outra, então o leitor descobre as colunas de cada documento. Tem até regra para diferenciar "segunda à sexta" de "segunda e sexta", que no PDF são quase a mesma coisa e na vida de quem espera o ônibus não são.
+- **[Comparar ontem com hoje](https://github.com/BrennoAlves/usebusao.com/blob/main/app/services/diff.py).** É o que alimenta o quadro de mudanças ali de cima.
+- **[A trava do sumiço](https://github.com/BrennoAlves/usebusao.com/blob/main/app/services/scraper_service.py).** Se o site de uma viação sai do ar, o robô veria todas as linhas sumirem de uma vez. Em vez de apagar tudo, ele desconfia e me chama.
+- **[O quadro de horários](https://github.com/BrennoAlves/usebusao.com/blob/main/app/services/quadro_horarios.py).** Calcular a próxima saída é uma função sem banco e sem relógio escondido, o que deixa fácil testar o que acontece à meia-noite e em feriado.
+- **[As checagens de cada commit](https://github.com/BrennoAlves/usebusao.com/blob/main/.pre-commit-config.yaml).** Formatação, tipos, busca por senha esquecida e por dependência com falha conhecida. Com IA escrevendo o código, isso virou o meu cinto de segurança.
+
+São 423 testes hoje. Nenhum deles existia na primeira semana.
+
+## O que eu aprendi
+
+Dá para fazer um produto inteiro dirigindo uma IA. Rápido também dá. Só não é o passeio que vendem por aí.
+
+A primeira versão saiu em dias e era uma bagunça que funcionava. Em um fim de semana a IA me entregou o site no ar e uma dívida que eu levei meses pagando. Tive que aprender a pedir teste antes de pedir funcionalidade, a escrever as regras do projeto em um arquivo para ela parar de inventar moda, e a desconfiar de tudo que vinha com a frase "pronto, está funcionando".
+
+São uns 17 mil linhas de Python que eu não digitei. Li boa parte, entendi quase tudo e mandei refazer muita coisa. O meu trabalho foi decidir o que o produto faz e reclamar até ficar bom, que no fundo é o que eu já fazia com gente.
+
+No fim eu tirei a dúvida, e ainda sobrou um site que a cidade pode usar.

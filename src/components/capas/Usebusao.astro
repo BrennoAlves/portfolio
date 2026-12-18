@@ -1,0 +1,45 @@
+---
+// uma linha com paradas, o ônibus passando e o quadro de horários andando uma casa
+const paradas = [90, 250, 410, 570, 710];
+const horas = ['06:40', '07:10', '07:40', '08:20', '09:00'];
+---
+<svg viewBox="0 0 800 450" role="img" aria-label="Um ônibus percorre uma linha com cinco paradas enquanto o quadro mostra os próximos horários.">
+  <rect class="fundo" width="800" height="450" />
+  <g class="quadro">
+    <rect class="papel" x="250" y="54" width="300" height="196" rx="22" />
+    <text class="rot" x="278" y="94">Próximos horários</text>
+    <clipPath id="ub-janela"><rect x="262" y="108" width="276" height="130" /></clipPath>
+    <g clip-path="url(#ub-janela)"><g class="rola">
+      {horas.map((h, i) => <g><text class={`hora ${i === 1 ? 'vez' : ''}`} x="278" y={150 + i * 44}>{h}</text>{i === 1 ? <text class="rot dir" x="522" y={148 + i * 44}>o próximo</text> : null}</g>)}
+    </g></g>
+  </g>
+  <path class="rua" d="M60 356H740" />
+  {paradas.map((x, i) => <circle class="parada" style={`--i:${i}`} cx={x} cy="356" r="11" />)}
+  <g class="onibus">
+    <rect x="-46" y="-52" width="92" height="46" rx="13" />
+    <path class="vidro" d="M-34-41h20v15h-20ZM-8-41h20v15h-20ZM18-41h16v15h-16Z" />
+    <circle class="roda" cx="-24" cy="-6" r="8" /><circle class="roda" cx="24" cy="-6" r="8" />
+  </g>
+</svg>
+<style>
+  .fundo { fill: var(--amarelo-fundo); }
+  .papel { fill: var(--papel); }
+  .quadro { filter: drop-shadow(0 10px 22px rgb(0 0 0 / .07)); }
+  .rot { font: 500 18px var(--fonte); fill: var(--suave); }
+  .dir { text-anchor: end; }
+  .hora { font: 650 34px var(--fonte); letter-spacing: -.02em; fill: var(--tinta); font-variant-numeric: tabular-nums; }
+  .rola { animation: rola 9s infinite; animation-delay: var(--ini, 0s); }
+  .rua { stroke: var(--amarelo-tinta); stroke-width: 5; stroke-linecap: round; fill: none; }
+  .parada { fill: var(--amarelo-fundo); stroke: var(--amarelo-tinta); stroke-width: 5; transform-box: fill-box; transform-origin: 50% 50%; animation: parada 9s infinite; animation-delay: calc(var(--i) * 1.45s + 1.1s + var(--ini, 0s)); }
+  .onibus { animation: anda 9s infinite; animation-delay: var(--ini, 0s); }
+  .onibus rect { fill: var(--amarelo-tinta); }
+  .vidro { fill: var(--amarelo-fundo); }
+  .roda { fill: var(--tinta); stroke: var(--amarelo-fundo); stroke-width: 3; }
+  @keyframes rola { 0%, 40% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(.3,1.2,.4,1); } 48%, 92% { transform: translateY(-44px); opacity: 1; } 100% { transform: translateY(-44px); opacity: 0; } }
+  @keyframes parada { 0%, 3% { transform: none; } 6% { transform: scale(1.35); } 12%, 100% { transform: none; } }
+  @keyframes anda {
+    0% { transform: translate(-60px, 356px); animation-timing-function: cubic-bezier(.3,0,.3,1); }
+    12%, 16% { transform: translate(90px, 356px); } 28%, 32% { transform: translate(250px, 356px); } 44%, 48% { transform: translate(410px, 356px); }
+    60%, 64% { transform: translate(570px, 356px); } 76%, 80% { transform: translate(710px, 356px); } 92%, 100% { transform: translate(880px, 356px); }
+  }
+</style>

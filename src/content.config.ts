@@ -22,7 +22,8 @@ const projetosCollection = defineCollection({
     data: z.string(),
     tags: z.array(z.string()),
     descricao: z.string(),
-    repo: z.string(),
+    repo: z.string().optional(),
+    site: z.string().optional(),
   }),
 });
 

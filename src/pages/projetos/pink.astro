@@ -1,0 +1,87 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ImageGallery from "../../components/ImageGallery.astro";
+import Tags from "../../components/Tags.astro";
+import Capa from "../../components/Capa.astro";
+import ArticleHeader from "../../components/ArticleHeader.astro";
+import MethodologySection from "../../components/MethodologySection.astro";
+import { getEntry, render } from 'astro:content';
+import '../../styles/prose.css';
+
+const entry = await getEntry('projetos', 'pink');
+if (!entry) {
+  throw new Error('Projeto não encontrado');
+}
+const { Content } = await render(entry);
+const { titulo, subtitulo, tags, data, repo, site } = entry.data;
+
+const dataPublicacao = `${data}-01-01`;
+const urlArtigo = new URL(`/projetos/${entry.id}/`, Astro.site).toString();
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": titulo,
+  "description": entry.data.descricao,
+  "datePublished": dataPublicacao,
+  "dateModified": dataPublicacao,
+  "inLanguage": "pt-BR",
+  "author": {
+    "@type": "Person",
+    "name": "Brenno Alves",
+    "url": "https://www.brennoalves.com"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Brenno Alves",
+    "url": "https://www.brennoalves.com"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": urlArtigo
+  },
+  "url": urlArtigo
+};
+
+const stack = [
+  {
+    title: 'O app',
+    list: [
+      'Swift e SwiftUI, para macOS 14 ou mais novo, sem dependência externa',
+      'Mora na barra de menu, com uma ilha no topo da tela enquanto trabalha',
+      'Testes com respostas gravadas da IA, para não gastar chamada de verdade'
+    ]
+  },
+  {
+    title: 'A IA e a memória',
+    list: [
+      'Claude Code já logado na máquina, chamado em modo não interativo',
+      'O cofre entra só para leitura. Quem grava é o app, depois do meu clique',
+      'Transcrição em um servidor separado, atrás de uma interface que permite trocar por outro'
+    ]
+  }
+];
+---
+
+<Layout title={titulo} description={entry.data.descricao} jsonLd={articleSchema}>
+  <article class="estreita">
+    <ArticleHeader title={titulo} subtitle={subtitulo} />
+    <div class="corpo">
+    <Capa id={entry.id} />
+    <div class="ficha">
+      <Tags tags={tags} />
+      <span>{data}</span>
+      {site && <a href={site} target="_blank" rel="noopener noreferrer">Abrir o site</a>}
+      {repo && <a href={repo} target="_blank" rel="noopener noreferrer">Código no GitHub</a>}
+    </div>
+
+    <ImageGallery>
+      <div class="prose-custom">
+        <Content />
+      </div>
+    </ImageGallery>
+
+    <MethodologySection title="Stack e como rodar" items={stack} />
+    </div>
+  </article>
+</Layout>

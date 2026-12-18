@@ -1,0 +1,14 @@
+---
+import Grafico from './Grafico.astro';
+const antes = ['06:40', '07:10', '07:40', '08:20', '09:00', '10:30'];
+const depois = [['06:40', ''], ['07:10', 'saiu'], ['07:45', 'mudou'], ['08:20', ''], ['09:00', ''], ['09:40', 'entrou'], ['10:30', '']];
+---
+<Grafico tipo="troca" titulo="O que mudou de ontem para hoje" nota="Horários de exemplo. Os tipos de mudança são os que o sistema registra.">
+  <div class="opcoes" role="group" aria-label="Versão do quadro">
+    <button type="button" data-modo="ontem" aria-pressed="true">Quadro de ontem</button>
+    <button type="button" data-modo="hoje" aria-pressed="false">Quadro de hoje</button>
+    <button type="button" data-modo="diferenca" aria-pressed="false">Só a diferença</button>
+  </div>
+  <ul class="horarios ontem">{antes.map((h) => <li>{h}</li>)}</ul>
+  <ul class="horarios hoje">{depois.map(([h, t]) => <li class={t}>{h}{t ? <small>{t}</small> : null}</li>)}</ul>
+</Grafico>

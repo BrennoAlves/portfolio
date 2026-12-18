@@ -3,6 +3,9 @@ import Bolao from './capas/Bolao.astro';
 import Cc from './capas/Cc.astro';
 import Mcmv from './capas/Mcmv.astro';
 import Enem from './capas/Enem.astro';
+import Usebusao from './capas/Usebusao.astro';
+import Pink from './capas/Pink.astro';
+import Educa from './capas/Educa.astro';
 interface Props { id: string }
 const { id } = Astro.props;
 ---
@@ -11,4 +14,7 @@ const { id } = Astro.props;
   {id === 'cc' && <Cc />}
   {id === 'distribuicao-mcmv' && <Mcmv />}
   {id === 'enem-renda-mg' && <Enem />}
+  {id === 'usebusao' && <Usebusao />}
+  {id === 'pink' && <Pink />}
+  {id === 'educa-mg' && <Educa />}
 </div>

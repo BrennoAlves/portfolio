@@ -1,0 +1,103 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ImageGallery from "../../components/ImageGallery.astro";
+import Tags from "../../components/Tags.astro";
+import Capa from "../../components/Capa.astro";
+import ArticleHeader from "../../components/ArticleHeader.astro";
+import MethodologySection from "../../components/MethodologySection.astro";
+import { getEntry, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import perfilFoto from "../../assets/perfil.webp";
+import '../../styles/prose.css';
+
+const entry = await getEntry('pesquisas', 'educa-mg');
+if (!entry) {
+  throw new Error('Pesquisa não encontrada');
+}
+const { Content } = await render(entry);
+const { titulo, subtitulo, tags, data } = entry.data;
+
+const capaOtimizada = await getImage({ src: entry.data.imagemCapa, width: entry.data.imagemCapa.width });
+const perfilOtimizado = await getImage({ src: perfilFoto, width: perfilFoto.width, height: perfilFoto.height });
+const dataPublicacao = `${data}-01-01`;
+const urlArtigo = new URL(`/pesquisas/${entry.id}/`, Astro.site).toString();
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": titulo,
+  "description": entry.data.descricao,
+  "image": new URL(capaOtimizada.src, Astro.site).toString(),
+  "datePublished": dataPublicacao,
+  "dateModified": dataPublicacao,
+  "inLanguage": "pt-BR",
+  "author": {
+    "@type": "Person",
+    "name": "Brenno Alves",
+    "url": "https://www.brennoalves.com"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Brenno Alves",
+    "url": "https://www.brennoalves.com",
+    "logo": {
+      "@type": "ImageObject",
+      "url": new URL(perfilOtimizado.src, Astro.site).toString()
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": urlArtigo
+  },
+  "url": urlArtigo
+};
+
+const metodologia = [
+  {
+    title: 'Bases de dados utilizadas',
+    list: [
+      'Microdados do ENEM 2019, INEP. 538.896 inscrições em Minas, 325.462 depois da limpeza',
+      'IFDM 2016, da FIRJAN, com os índices de Emprego e Renda, Educação e Saúde',
+      'IDEB 2019 e Índice de Gini da renda domiciliar de 2000 e 2010'
+    ]
+  },
+  {
+    title: 'Ferramentas e técnicas',
+    list: [
+      'Python com Pandas, Seaborn e Matplotlib, em um notebook no Google Colab',
+      'Média das notas por município, correlação de Pearson e teste de normalidade',
+      'Regressão linear simples com scikit-learn e múltipla com statsmodels'
+    ]
+  },
+  {
+    title: 'Critérios de limpeza',
+    list: [
+      'Excluídos os treineiros',
+      'Excluído quem zerou alguma prova',
+      '842 dos 853 municípios tinham todos os índices e entraram na regressão'
+    ]
+  }
+];
+---
+
+<Layout title={titulo} description={entry.data.descricao} jsonLd={articleSchema}>
+  <article class="estreita">
+    <ArticleHeader title={titulo} subtitle={subtitulo} />
+    <div class="corpo">
+    <Capa id={entry.id} />
+    <div class="ficha">
+      <Tags tags={tags} />
+      <span>{data}</span>
+    </div>
+
+    <ImageGallery>
+      <div class="prose-custom">
+        <Content />
+      </div>
+    </ImageGallery>
+
+    <MethodologySection items={metodologia} />
+    </div>
+  </article>
+</Layout>
+

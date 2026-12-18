@@ -55,7 +55,7 @@ const personSchema = {
     <section class="parte">
       <h2>Coisas que eu fiz</h2>
       <div class="feitos">
-        {feitos.map((f) => <Feito {...f} />)}
+        {feitos.filter((f) => f.home !== false).map(({ home: _, ...f }) => <Feito {...f} />)}
       </div>
     </section>
 

@@ -165,3 +165,34 @@
   .halter .valor, .degrau .valor { opacity: 1 !important; }
   .porta * { animation-play-state: paused !important; animation-delay: -2.5s !important; }
 }
+
+/* commits e barras horizontais */
+.degrau .s2 { fill: var(--s2); }
+.barra-h path { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); transition: transform .9s var(--macio) calc(var(--i) * .1s); }
+.barra-h path.neg { fill: var(--s1); transform-origin: 100% 50%; }
+.barra-h.frouxo path { fill-opacity: .35; }
+.barra-h .valor { opacity: 0; transition: opacity .4s calc(.6s + var(--i) * .1s); }
+.visto .barra-h path { transform: none; } .visto .barra-h .valor { opacity: 1; }
+
+/* quadro de horários */
+.horarios { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 !important; padding: 0; list-style: none !important; }
+.horarios li { position: relative; margin: 0; padding: .5rem .9rem; border-radius: 10px; background: var(--color-base-200); font-size: 1.15rem; font-weight: 650; font-variant-numeric: tabular-nums; transition: opacity .3s, background-color .3s; }
+[data-theme="noite"] .horarios li { background: var(--color-base-300); }
+.horarios small { display: none; margin-left: .5rem; font-size: .8rem; font-weight: 500; }
+[data-modo="ontem"] .hoje, [data-modo="hoje"] .ontem, [data-modo="diferenca"] .ontem { display: none; }
+[data-modo="hoje"] .horarios .saiu { display: none; }
+[data-modo="diferenca"] .horarios li:not(.saiu, .mudou, .entrou) { opacity: .3; }
+[data-modo="diferenca"] .horarios small { display: inline; }
+[data-modo="diferenca"] .saiu { background: var(--rosa-fundo); color: var(--rosa-tinta); text-decoration: line-through; }
+[data-modo="diferenca"] .mudou { background: var(--amarelo-fundo); color: var(--amarelo-tinta); }
+[data-modo="diferenca"] .entrou { background: var(--verde-fundo); color: var(--verde-tinta); }
+
+/* ilha do Pink */
+.ilha-pink { display: flex; align-items: center; gap: 1rem; width: fit-content; max-width: 100%; min-height: 64px; padding: .7rem 1.6rem .7rem 1rem; border-radius: 999px; background: #17120f; color: #fff; }
+.ilha-pink strong { font-weight: 600; }
+.ilha-pink strong.troca { animation: aparece .35s ease-out; }
+.rato-pink { flex: none; width: 34px; height: 30px; border-radius: 50% 50% 46% 46%; background: #fff; box-shadow: -9px -12px 0 -6px #f3b8c8, 9px -12px 0 -6px #f3b8c8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .barra-h path { transform: none !important; } .barra-h .valor { opacity: 1 !important; }
+}
